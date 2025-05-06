@@ -1,6 +1,9 @@
 Detailed specifications for each competition challenge.
 
-**Contents**
+<details>
+
+<summary><b>Contents</b></summary>
+
 - [Overview](#overview)
 - [ASR](#asr)
   - [Track variations](#track-variations)
@@ -20,8 +23,9 @@ Detailed specifications for each competition challenge.
   - [Input](#input-2)
   - [Output](#output-2)
 - [RL](#rl)
-  - [Observation Space](#observation-space)
-  - [Action Space](#action-space)
+  - [Gameplay overview](#gameplay-overview)
+  - [Observation space](#observation-space)
+  - [Action space](#action-space)
   - [Rewards](#rewards)
   - [Notes](#notes)
   - [Track variations](#track-variations-3)
@@ -29,9 +33,13 @@ Detailed specifications for each competition challenge.
   - [Input](#input-3)
   - [Output](#output-3)
 
+</details>
+
 ## Overview
 
 Your TIL-AI 2025 mission consists of four challenges across distinct fields of study in artificial intelligence: automatic speech recognition (ASR), computer vision (CV), optical character recognition (OCR), and reinforcement learning (RL).
+
+This document provides the technical specifications for the four challenges. Its focus is on rigorously defining the design and requirements, not to provide a first-time guide for the TIL-AI mission for the uninitiated. For a non-technical introduction, take a look at the [Challenge Announcement]() TK LINK slides from the Opening Ceremony.
 
 A copy of the interface formats is provided in the `README.md` file in each model's directory in the [`til-ai/til-25`](https://github.com/til-ai/til-25) template repository. These copies are provided for your convenience; if there is a conflict in meaning between the copy in `README.md` and the specifications in this document, this document shall take precedence.
 
@@ -173,7 +181,7 @@ The order of predictions in `"predictions"` must match the order in the `"instan
 
 Your OCR challenge is to read text in a scanned document.
 
-Given an image of a scanned document, your model is expected to produce a single string transcription of the contents of the document.
+Given an image of a scanned document, your model is expected to produce a string transcription of the contents of the document.
 
 fonts
 
@@ -191,7 +199,9 @@ Provided with each image are word-, line-, and paragraph-level bounding boxes wh
 
 ### Scoring
 
-TODO
+Your OCR model is scored based on the accuracy of its prediction, measured by its character error rate (CER). Your score is calculated using this formula:
+
+$$\mathrm{score} = 1 - \mathrm{CER}$$
 
 <details>
 
@@ -239,13 +249,48 @@ The order of predictions in `"predictions"` must match the order in the `"instan
 
 ## RL
 
-### Observation Space
+Your RL challenge is to direct your agent through the game map while interacting with other agents and completing challenges.
 
-This environment uses a discrete observation space. Observations are composed as follows:
+Given an observation, your model is expected to produce the next action to take in order to complete its objective.
 
-consist of 4 stacked frames of the following:
+### Gameplay overview
 
-A 3×5 vision area centering on the agent, which can see 1 tile in each direction except forward, where they can see 3 tiles ahead. Each tile is essentially a `uint8` binary flag, where the last 2 bits denote tile information, while the other 6 bits have tile occupancy and wall information.
+This section provides a technical overview of the TIL-AI 2025 mission gameplay, and assumes you are already familiar with the concept. Otherwise, take a look at the [Challenge Announcement]() TK LINK slides from the Opening Ceremony.
+
+Each team's RL agent navigates a maze-like game map in a high-stakes wargame scenario. The map is structured as a grid, to which agents' moves are discretized.
+
+Each **match** is played by four teams, and consists of four **rounds**. Within each round, each team plays one of two roles: **Scout** or **Guard**. Teams rotate roles between each round, such that the end of a match, each team has played the **Scout** role once and the **Guard** role three times.
+
+The Scout's objective is to:
+* Avoid capture by the Guards,
+* Collect **Reconnaissance Points** placed around the map, and
+* Complete **challenges** located at fixed points in the map.
+
+The Guards' objective is to:
+* Capture the Scout.
+
+The game ends when the time is up, or when the Scout is captured.
+
+**Reconnaissance Points** are evenly distributed across the map, one per grid cell. The Scout collects Reconnaissance Points by traveling to the cell in which it is located. After a Reconnaissance Point is collected, it never respawns. Nothing happens when a Guard travels to a cell with a Reconnaissance Point.
+
+**Challenges** are sparsely distributed throughout the map. The Scout activates missions by traveling to the cell in which it is located. A challenge is one of the ASR, CV, or OCR tasks. After activating the challenge, the Scout attempts to solve it, and its score is converted to points. Challenges are completed in parallel, so Scouts can continue moving around.
+
+> [!NOTE]
+> During Qualifiers, each challenge (ASR, CV, OCR, and RL) is evaluated and scored separately. The RL agent will continue to receive rewards for activating challenges, but no challenge is actually sent to the ASR, CV, or OCR models, and their performance has no effect on the RL score.
+
+The game takes place across discretized time steps. All agents move in step and at the same rate.
+
+### Observation space
+
+The RL environment uses a discrete observation space. Observations are provided to your RL agent as follows:
+
+A 5×7 vision area around the agent, which extends 2 tiles in the left, rearward, and right directions, and 4 tiles in the forward direction.
+
+The observation for each tile is represented as an 8-bit unsigned integer.
+
+<!-- This section needs attention. It's not currently clear how the three values come together. Some examples might be good. -->
+
+can see 2 tile in each direction except forward, where they can see 3 tiles ahead. Each tile is essentially a `uint8` binary flag, where the last 2 bits denote tile information, while the other 6 bits have tile occupancy and wall information.
 
 | Value of last 2 bits | Meaning            |
 | -------------------- | ------------------ |
@@ -279,11 +324,9 @@ There is also a 0-1 value representing whether the agent is currently a scout or
 | 0     | scout   |
 | 1     | guard   |
 
-### Action Space
+### Action space
 
-This environment uses a discrete action space.
-
-On your agent's turn, it should choose from one of the following 5 actions, and their corresponding integer:
+The RL environment uses a discrete action space. Your agent turn, may only choose from one of the following actions:
 
 | Value (int) | Action        |
 | ----------- | ------------- |
@@ -293,19 +336,20 @@ On your agent's turn, it should choose from one of the following 5 actions, and 
 | 3           | Turn right    |
 | 4           | Stay          |
 
-The `forward` and `backward` actions move one grid square in the direction the agent is facing (or in the opposite direction, in the case of `backward`). The `left` and `right` actions rotate the agent 90 degrees to each direction. The `stay` action results in the agent staying in place.
+The `forward` and `backward` actions cause the agent to move one grid cell in the direction the agent is currently facing (or in the reverse direction). The `left` and `right` actions cause the agent to rotate 90 degrees to *its* left or right. The `stay` action results in the agent not moving or turning.
 
 ### Rewards
 
-Note that, for the purpose of your training loop, you are able to modify the reward function however you wish to shape the training of your agent(s). However, for the Qualifier evaluations, these are the rewards that will be used.
+These are the rewards that are used to evaluate RL models during Qualifiers.
 
-| Outcome                          | Scout Reward | Guard Reward |
-| -------------------------------- | ------------ | ------------ |
-| Scout acquires a recon point     | 1            | 0            |
-| Scout acquires a special mission | 5            | 0            |
-| Scout captured by Guard          | -50          | 50           |
+| Outcome                               | Scout Reward | Guard Reward |
+| ------------------------------------- | ------------ | ------------ |
+| Scout collects a Reconnaissance Point | 1            | 0            |
+| Scout activates a challenge           | 5            | 0            |
+| Scout is captured by a Guard          | -50          | 50           |
 
-For the Semi-Finals or Grand Finals, the scoring will be similar, but the exact amount of points received by your team from special missions will be dependent on your other models' performance on the special mission.
+> [!NOTE]
+> *Reward* refers specifically to the value of the [*reward function*](https://spinningup.openai.com/en/latest/spinningup/rl_intro.html#reward-and-return). Although the numbers are similar, this should not be confused with the *score* teams achieve in the Semifinals and Finals, which is calculated from a combination of metrics, including your other models' performance in the challenges your RL agent activates.
 
 ### Notes
 
@@ -314,6 +358,8 @@ The container containing your trained RL agent is likely to be independent of th
 ### Track variations
 
 ### Scoring
+
+talk abt the evaluation method for quali
 
 <details>
 
@@ -340,9 +386,11 @@ The input is a JSON object with this structure:
 }
 ```
 
-The observation is a representation of the inputs the agent senses in its environment. See the [challenge specifications](https://github.com/til-ai/til-25/wiki/Challenge-specifications) in the Wiki for the meaning of each key.
+The observation is a representation of the inputs the agent senses in its environment. See the [observation space specifications](#observation-space) to learn how to interpret the observation.
 
 The length of the `"instances"` array is 1.
+
+During evaluation for Qualifiers, a GET request will be sent to the `/reset` route to signal that a round has ended, all agents are being reset to their starting positions (possibly with new roles), and any persistent state information your code may have stored must be cleared.
 
 ### Output
 
@@ -358,6 +406,6 @@ Your route handler function must return a `dict` with this structure:
 }
 ```
 
-The action is an integer representing the next movement your agent intends to take. See the [challenge specifications](https://github.com/til-ai/til-25/wiki/Challenge-specifications) in the Wiki for the possible values.
+The action is an integer representing the next movement your agent intends to take. See the [action space specifications](#action-space) for a list of possible movements.
 
 </details>
