@@ -1,8 +1,12 @@
-# Pro tips
+Here are some ideas for supercharging your workflow, contributed by TIL-AI alumni.
 
-Now that you've set up your environment, here are some ideas for supercharging your workflow, written by TIL-AI alumni.
+You can, of course, choose which of these suggestions to take on, and we encourage you to explore alternatives that better fit your needs. This isn't meant to be a step-by-step tutorial, so get your hands dirty and try things out!
 
-You can, of course, choose which of these suggestions to take on, and we encourage you to explore alternatives that better fit your needs. This isn't meant to be a step-by-step tutorial, so do your own research on concepts you're not familiar with.
+**Contents**
+- [Using Vertex AI](#using-vertex-ai)
+- [Track history and prevent accidents with Git](#track-history-and-prevent-accidents-with-git)
+- [Back up important checkpoints and model weights](#back-up-important-checkpoints-and-model-weights)
+- [Submissions](#submissions)
 
 ## Using Vertex AI
 

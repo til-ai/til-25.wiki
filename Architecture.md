@@ -2,6 +2,10 @@ Understand how the software and hardware infrastructure behind TIL-AI is designe
 
 This information is not crucially important for participants to know, so if you're in a hurry, you can skip this one. However, understanding how the system works and its specifications can help you make better decisions about how to design your solutions.
 
+**Contents**
+- [Server architecture](#server-architecture)
+- [Hardware specifications](#hardware-specifications)
+
 ## Server architecture
 
 the ports and endpoints, etc todo

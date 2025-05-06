@@ -1,12 +1,19 @@
-Known faults and how to work around them.
+Known issues and how to work around them.
 
-## Development Environment
+**Contents**
+- [Development environment](#development-environment)
+  - [Loading JupyterLab](#loading-jupyterlab)
+  - [NVIDIA driver not recognized](#nvidia-driver-not-recognized)
+- [Dependencies](#dependencies)
+  - [`transformers`](#transformers)
+
+## Development environment
 
 ### Loading JupyterLab
 
 Sometimes, the JupyterLab environment can fail or become unresponsive. Forcing a hard browser refresh (`Ctrl-Shift-R` on Windows or `Cmd-Shift-R` on Mac) on your browser page usually solves this.
 
-### NVIDIA Driver not recognized
+### NVIDIA driver not recognized
 
 Sometimes, the NVIDIA drivers stop being recognized on the instance. You can see this when you run the `nvidia-smi` command.
 
