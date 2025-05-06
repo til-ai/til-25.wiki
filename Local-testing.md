@@ -12,7 +12,7 @@ You should already have built your Docker image, following the instructions in [
 
 ## Running your Docker image
 
-**Overview**: To test your image, use Docker to start a container and run your image.
+**Overview**: Use Docker to start a container and run your image.
 
 An image is just a collection of files. To make it run, we need to tell Docker to start it up in a container.
 
@@ -50,7 +50,7 @@ After you run your image, you can run `docker ps` to see a list of running conta
 
 ## Testing your model
 
-**Overview**: Now that your container is running, we can send requests to it and score its predictions.
+**Overview**: Use the provided testing scripts to test and score your model.
 
 The `test/` directory in the template repo contains Python files that test and score your models locally. To start, simply run the corresponding Python file:
 

@@ -126,6 +126,8 @@ Here are some things you might wish to change:
 
 ## Build your image
 
+**Overview**: Now that your build is configured, you're ready to build it.
+
 You're now ready to build your Docker image. First, `cd` into the directory you want to build, such as `asr`, `ocr`, etc. Then, build the image using Docker with an image name and (optionally) an image tag. Your image name should follow the format `TEAM_ID-CHALLENGE`.
 
 ```bash

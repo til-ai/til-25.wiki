@@ -1,9 +1,22 @@
+To get your score recorded, you need to submit your model for evaluation.
 
-## Submit your image
+**Contents**
+- [Prerequisites](#prerequisites)
+- [Submitting your model](#submitting-your-model)
+- [For power users](#for-power-users)
+- [Further reading](#further-reading)
 
-**Overview**: You submit your model for evaluation by pushing the Docker image built using the `til` command.
+## Prerequisites
 
-Submitting your model is easy, just use the `til` command in your Vertex AI Workbench. You'll need to pass in the name and tag of your Docker image; you can always look this up again by running `docker image ls`.
+You should already have built your Docker image, following the instructions in [Building models](Building-models).
+
+We recommend that you first [test your model locally](Local-testing) to catch errors earlier.
+
+## Submitting your model
+
+**Overview**: Submit your model for evaluation by pushing your Docker image using the `til` command.
+
+Submitting your model is easy, just use the `til` command in your Vertex AI Workbench. You'll need to pass in the ref of your Docker image (`name:tag`); you can always look this up again by running `docker image ls`. Remember to check that the model name follows the format `TEAM_ID-CHALLENGE`; otherwise your evaluation will fail.
 
 ```Bash
 til submit TEAM_ID-CHALLENGE:TAG
@@ -11,15 +24,15 @@ til submit TEAM_ID-CHALLENGE         # If you didn't tag it.
 ```
 
 > [!NOTE]
-> The `til` command is only available in your Vertex AI Workbench. It's not built into Bash or installable via tools like `apt` or `brew`. We strongly recommend that you submit your models from Vertex AI, but if you must, we explain how to do it manually for power users.
+> The `til` command is only available in your Vertex AI Workbench. It's not builtin or installable via tools like `apt` or `brew`. We strongly recommend that you submit your models from Vertex AI, but if you must, we explain how to do it manually [below](#for-power-users).
 
 This will push your model to Google Artifact Registry and submit it for evaluation. You'll receive notifications on your team's private Discord channel when your model has been submitted, queued, and evaluated. If you achieve a new high score, it'll be updated in the [Leaderboard](https://www.notion.so/tribegroup/BrainHack-2024-TIL-AI-Guardian-s-Handbook-c5d4ec3c3bd04b0db0329884c220791f).
 
-## Power users
+## For power users
 
-The above steps are the best option for the vast majority of participants. While you can avoid `til submit` by running its constituent steps manually, there is almost never a reason to do so.
+Using the `til` CLI is the best option for the vast majority of participants. While you can avoid `til submit` by running its constituent steps manually, there is almost never a reason to do so.
 
-The one exception is if you prefer to train your models on your local machine, in which case your images will be built entirely locally, and you'll want to submit your model directly from there. If you're only using your local machine to write code, while your training still takes place on Vertex AI, you won't need to do this. Since this guide is for participants who are familiar with AI development, we'll gloss over some beginner-level details.
+The one exception is if you prefer to train your models on your local machine, in which case your images will be built entirely locally, and you'll want to submit your model directly from there. If you're only using your local machine to write code, while your training still takes place on Vertex AI, you won't need to do this. Since this section is for participants who are already familiar with AI development, we'll gloss over some beginner-level details.
 
 `til submit` runs three commands to submit your model:
 * `docker tag` to tag your model image with the URI of your team's repository on Google Artifact Registry.
@@ -36,3 +49,13 @@ Here are the flags you need to pass to `gcloud ai models upload`:
 * `--container-predict-route`: The prediction endpoint route in your model server. This is different for each model; check the `Dockerfile` for the correct value.
 * `--container-ports`: The port on which your server is listening. This is different for each model; check the `Dockerfile` for the correct value.
 * `--version-aliases`: `default`
+
+If you're submitting locally, you need to authenticate your local `gcloud` client as your team's service account, using `gcloud auth activate-service-account`. You'll also have to authenticate Docker to your team's Artifact Registry repository by following [these instructions](https://cloud.google.com/artifact-registry/docs/docker/authentication). Your team's service account email address follows the naming scheme `svc-{team_id}@til-ai-2025.iam.gserviceaccount.com`. You'll also need to authenticate
+
+## Further reading
+
+* About Docker tags: https://docs.docker.com/docker-hub/repos/manage/hub-images/tags
+* Build and push your first image: https://docs.docker.com/get-started/introduction/build-and-push-first-image/
+* Docs for `gcloud ai models upload` : https://cloud.google.com/sdk/gcloud/reference/ai/models/upload
+* Docs for `gcloud auth activate-service-account`: https://cloud.google.com/sdk/gcloud/reference/auth/activate-service-account
+* Configure authentication to Artifact Registry for Docker: https://cloud.google.com/artifact-registry/docs/docker/authentication
