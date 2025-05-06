@@ -1,4 +1,13 @@
-Welcome, Guardian! This is your first-time setup guide. Follow the steps below to get your environment up and running.
+Welcome, Guardian! This is your first-time setup guide to get you up and running.
+
+**Contents**
+- [Prerequisites](#prerequisites)
+- [Open your Vertex AI Workbench](#open-your-vertex-ai-workbench)
+- [Clone the template repo](#clone-the-template-repo)
+  - [Generating a GitHub personal access token](#generating-a-github-personal-access-token)
+- [Set up your development environment](#set-up-your-development-environment)
+  - [About Python virtual environments](#about-python-virtual-environments)
+- [For power users](#for-power-users)
 
 ## Prerequisites
 
@@ -10,17 +19,17 @@ We strongly recommend that you have a [GitHub account](https://github.com), whic
 
 ## Open your Vertex AI Workbench
 
-Head over to the [instance list](https://console.cloud.google.com/vertex-ai/workbench/instances?project=til-ai-2025). Make sure you're logged into the correct Google account.
+Head over to the [instance list](https://console.cloud.google.com/vertex-ai/workbench/instances?project=til-ai-2025) on Google Cloud Platform Vertex AI. Make sure you're logged into the correct Google account.
 
-Find the instance for your team (you can use the filter to search by your team ID). Click **Open JupyterLab** next to your instance name (**not** the instance name itself, which you don't have access to).
+Find the instance for your team (you can use the filter to search by your team ID). Click **Open JupyterLab** next to your instance name (*not* the instance name itself, which opens configs you don't have access to).
 
 Your JupyterLab environment should open after your instance starts up, which may take a few minutes.
 
 The icon to the left of your instance name indicates its status. A green tick means it's started and running, and a grey square means it's stopped. We recommend you manually stop your instance when no one in your team is using it; learn more at [Pro tips](Pro-tips).
 
-## Check out the template
+## Clone the template repo
 
-**Overview**: You'll need to copy the files in the [`til-ai/til-25`](https://github.com/til-ai/til-25) to your Vertex AI Workbench so you can work on your project. You'll use our template to create your own private copy, and clone it into your environment.
+**Overview**: You'll need to copy the files in the [`til-ai/til-25`](https://github.com/til-ai/til-25) repository to your Vertex AI Workbench so you can work on your project. You'll use our template to create your own private copy, and clone it into your environment.
 
 **Only one member of your team needs to do this.**
 
@@ -29,7 +38,7 @@ Start by creating your own copy of this repo from the template. Head to [the hom
 > [!WARNING]
 > Make sure your GitHub repo is **private**. Otherwise, anyone on the Internet can view your code (including your competitors!). If you like, you can [give your teammates access to your private repo](https://docs.github.com/en/account-and-profile/setting-up-and-managing-your-personal-account-on-github/managing-access-to-your-personal-repositories/inviting-collaborators-to-a-personal-repository).
 
-> [!TIP]
+> [!NOTE]
 > It's not strictly necessary to create your own copy of this template repo. If you know what you're doing, you can simply clone this repo into your Vertex AI Workbench, and work locally without pushing your commits to a remote, or even without source control at all. However, we don't recommend this, in case you accidentally brick your workbench and it needs to be reset.
 
 <details>
@@ -53,26 +62,7 @@ These steps need to be done by the person who owns your repo.
 3. On the page that follows, copy the newly generated token and save it somewhere securely. It looks like `github_pat_` followed by a long string of characters.
    * You'll only be shown your token once (immediately after you generate it). After this, GitHub will never show it to you again, so make sure you save it somewhere safe and secure.
 
-> [!CAUTION]
-> Treat your token like a password. Anyone who has a copy of your token will have access to the permissions you defined in Step 2.
-
-Once you have your token, you can use it to authenticate the Git client in your Vertex AI Workbench.
-
-1. Open your [Vertex AI Workbench on Google Cloud Platform](https://console.cloud.google.com/vertex-ai/workbench/instances?project=til-ai-2025).
-2. Open a new terminal inside your workbench, and log into Git by running these commands.
-   ```bash
-   git config user.name "Your Name"
-   git config user.email "Your email"
-   git clone https://github.com/YOUR_USERNAME/YOUR_REPO.git
-   ```
-   * After this, you'll be asked to log in using your **username** and **password**. Your username is your GitHub username. Your password is the PAT you generated in Step 3. You should **not** use your account's actual password here, or anyone in your team can access anything in your GitHub account.
-   * The repo URL you clone should be *your own* copy of the template, not the `til-ai/til-25` template itself.
-   * It's best if the email you configure Git with is one of the emails in your GitHub account.
-
-And now you're done! Your Vertex AI Workbench now contains all the files in your repo. You can commit, branch, and push to your heart's content.
-
-> [!NOTE]
-> The Vertex AI Workbench is shared with your team. That means logging into Git with one account will log it in for all other members, and if they make a commit, it'll show as being done by the one person who's logged in. If you want to avoid this, you can get each member of your team to generate their own PAT. Alternatively, see the [Power users](#for-power-users) section below.
+Once you have your token, you can use it to authenticate the Git client in your Vertex AI Workbench. Every time you run a command that involves authenticating to your remote on GitHub, such as cloning, pushing, and pulling, you'll be asked to provide your **username** and **password**. Your username is your GitHub username, and your password is the PAT you generated in Step 3. You should **not** authenticate using your account's actual password, as this will give it access to *everything* in your account.
 
 [Read more about GitHub Personal Access Tokens.](https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/managing-your-personal-access-tokens)
 
@@ -80,20 +70,37 @@ And now you're done! Your Vertex AI Workbench now contains all the files in your
 
 </details>
 
-> [!TIP]
-> Git is a useful tool for tracking the history of your code and protecting against accidents. You can read some of our suggestions for using Git in [Pro tips](Pro-tips).
+> [!CAUTION]
+> Treat your token like a password. Anyone who has a copy of your token can use its permissions. You can revoke a token at any time if it's compromised.
+
+Now that you're able to authenticate your Git client, we can clone your copy of the template repo and set it up. Open a terminal in your Vertex AI Workbench, and run this.
+
+```bash
+git clone https://github.com/your-github-username/your-repo-name.git
+```
+
+You should now see the files in your repo appearing in a folder called `your-repo-name/`. Next, we need to initialize the [submodules](https://www.atlassian.com/git/tutorials/git-submodule) in your repo, which are links to other repos by `til-ai`: [`til-ai/til-25-finals`](https://github.com/til-ai/til-25-finals) and [`til-ai/til-25-environment`](https://github.com/til-ai/til-25-environment).
+
+```bash
+git submodule update --init
+```
+
+> [!WARNING]
+> Don't delete or modify anything in the submodule folders (`til-25-finals/` and `til-25-environment/`), or edit the `.gitmodules` file. These are relied upon by TIL-AI tools to do things like test your models and pull updates for Finals.
+
+Git is a useful tool for tracking the history of your code and protecting against accidents. You can read some of our suggestions for using Git in [Pro tips](Pro-tips).
 
 ## Set up your development environment
 
-**Overview**: Now that your files are copied, we need to finish setting up the dependencies your code requires.
+**Overview**: Now that you've cloned your repo, you can finish setting up the dependencies your code requires.
 
 <details>
 
 <summary><a href="https://realpython.com/python-virtual-environments-a-primer/">Python virtual environments</a> let you create separate environments for different parts of your project. Expand this section for a quick overview. </summary>
 
-### Python virtual environments
+### About Python virtual environments
 
-Each virtual environment lives in a subdirectory at the top level of your project folder. With virtual environments, you can have different dependencies and even Python versions for different parts of your project. Each virtual environment essentially contains a fresh, independent installation of Python; you'll use the Python executable inside your virtual environment (not the global system installation) for running your files.
+Each virtual environment lives in a subdirectory at the top level of your project folder. With virtual environments, you can have different dependencies and even Python versions for different parts of your project. Each virtual environment contains a fresh, independent installation of Python; you'll use the Python executable inside your virtual environment (not the global system installation) for running your files.
 
 First, create a fresh virtual environment. In the example below, `env` is the name of your environment.
 
@@ -109,13 +116,15 @@ source env/bin/activate
 
 Once this is done, you should see something like `(env)` appear before your username in the terminal: `(env) yourname@yourhost`.
 
-[More about Python virtual environments.](https://realpython.com/python-virtual-environments-a-primer/)
+To prevent accidentally installing or running stuff in the wrong environment, make a habit of checking the active environment before using the terminal. Remember that the Vertex AI Workbench is shared within your team, including any changes you make to the same open terminal.
+
+[Learn more about Python virtual environments.](https://realpython.com/python-virtual-environments-a-primer/)
 
 ---
 
 </details>
 
-In your Vertex AI Workbench, create a new terminal, and run this:
+In your Vertex AI Workbench, create a new terminal, and run this to create a new virtual environment, activate it, and install all the development dependencies in your project.
 
 ```bash
 # Creates a virtual environment called "env"
@@ -128,16 +137,18 @@ source env/bin/activate
 pip install -r requirements-dev.txt
 ```
 
+One of the dependencies that's installed by pip from `requirements-dev.text` is the `til_environment` Python package, which you'll need to train and test your RL model. You can import this package in any Python code running in your virtual environment (`import til_environment`). We go over this package in [RL with `til_environment`](RL-with-til_environment).
+
 > [!TIP]
 > Virtual environments isolate your dependencies. If different parts of your project need conflicting versions of libraries, you can create multiple virtual environments and switch between them. If you're doing this, make sure you check which environment is active before running or installing dependencies.
 
-And now you're all set up, so get coding! You can take a look at [Pro tips](Pro-tips) to see some of our suggestions for supercharging your workflow, and [Building models](Building-models) to see how to get your models submitted and evaluated.
+And now you're all set up, so get coding! Take a peak at the sidebar (on the right) to see what other basics you need to know.
 
 ## For power users
 
-This section isn't necessary to get your environment working. But, we know there are lots of power users amongst our Guardians who would like to use their own workflows for development. Since this section is for them, we'll assume a more experienced audience here.
+This section isn't necessary to get your environment set up. But, we know there are lots of power users amongst our participants who'd like to use their own workflows for development. Since this section is for them, we'll assume a more experienced audience here.
 
-If you're annoyed by having to repeatedly log in to Git, you can install the GitHub CLI, `gh`. Then, you can `gh auth login` once with your PAT, and your credentials will be persisted. However, do remember the earlier note about how your Vertex AI Workbench is shared between all your teammates. You can log out using `gh auth logout`.
+If you're annoyed by having to repeatedly log in to Git, you can install the GitHub CLI, `gh` using `apt-get`. Then, you can `gh auth login` once with your PAT, and your credentials will be persisted. If you do this, remember that your Vertex AI Workbench is shared between all your teammates, so when you log in, they'll be logged in with your PAT too. This also means only one member of your team can be logged in at a time. You can log out using `gh auth logout`.
 
 If you'd like to stick to your favorite local dev tools like Visual Studio Code, you can [SSH into your JupyterLab instance](https://cloud.google.com/vertex-ai/docs/workbench/instances/ssh-access) in your Vertex AI Workbench. Most code editors have extensions that let you develop remotely via SSH; [here's one for VS Code](https://code.visualstudio.com/docs/remote/ssh).
 

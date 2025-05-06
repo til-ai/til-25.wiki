@@ -18,6 +18,7 @@ If you're just getting started, your first step is [Getting started](Getting-sta
 * [Local testing](Local-testing)
 * [Submitting models](Submitting-models)
 * [Challenge specifications](Challenge-specifications)
+* [RL with `til_environment`](RL-with-til_environment)
 
 **Troubleshooting**
 * [Common mistakes](Common-mistakes)
