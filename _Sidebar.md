@@ -4,6 +4,7 @@
 * [Local testing](Local-testing)
 * [Submitting models](Submitting-models)
 * [Challenge specifications](Challenge-specifications)
+* [RL with `til_environment`](RL-with-til_environment)
 
 **Troubleshooting**
 * [Common mistakes](Common-mistakes)
