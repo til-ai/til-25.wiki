@@ -1,5 +1,3 @@
-# Getting started
-
 Welcome, Guardian! This is your first-time setup guide. Follow the steps below to get your environment up and running.
 
 ## Prerequisites

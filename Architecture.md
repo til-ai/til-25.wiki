@@ -1,5 +1,3 @@
-# Architecture
-
 Understand how the software and hardware infrastructure behind TIL-AI is designed.
 
 ## Intro

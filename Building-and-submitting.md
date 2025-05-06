@@ -1,5 +1,3 @@
-# Building and submitting
-
 Learn how to build your models and code into Docker containers for testing or submission.
 
 ## Prerequisites

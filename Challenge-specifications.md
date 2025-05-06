@@ -1,5 +1,3 @@
-# Challenge specifications
-
 Understand the technical details of each challenge.
 
 ## ASR

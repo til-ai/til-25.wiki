@@ -1,5 +1,3 @@
-# Local testing
-
 After building your Docker image, you should test it locally before submitting.
 
 ## Prerequisites

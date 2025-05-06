@@ -1,5 +1,3 @@
-# Known issues
-
 Known faults and how to work around them.
 
 ## Development Environment
