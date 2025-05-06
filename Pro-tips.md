@@ -95,7 +95,7 @@ To avoid heartbreak, you can back up your model weights and checkpoints to your 
 Because the folder behaves like a normal folder, you can continue to use regular Bash file operations commands like `cd`, `ls`, `mv`, `cp`, `mkdir`, etc. You can also access it from the JupyterLab file explorer (in the left sidebar). If you've got weights, checkpoints, or other large files you'd like to keep safe, simply `cp` those files to your bucket mount.
 
 > [!IMPORTANT]
-> Use GCS to store backups of only important versions of large files. Don't use it as a working directory to store *all* your weights (especially don't directly write training checkpoints to your GCS bucket directly while training), and don't directly develop in it. Reading and writing to your local disk in Vertex AI is fast, whereas writing to GCS involves network I/O, which is far slower (and would slow your training). Though we aim to provide every team with ample storage space on GCS, if your bucket becomes too large, we'll ask you to cut it down.
+> Use GCS to store backups of only important versions of large files. Don't use it as a working directory to store *all* your weights (especially don't write training checkpoints to your GCS bucket directly while training), and don't directly develop in it. Reading and writing to your local disk in Vertex AI is fast, whereas writing to GCS involves network I/O, which is far slower (and would slow your training). Though we aim to provide every team with ample storage space on GCS, if your bucket becomes too large, we'll ask you to cut it down.
 
 ## Submissions
 
