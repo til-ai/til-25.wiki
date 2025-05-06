@@ -1,66 +1,241 @@
-Understand the technical details of each challenge.
+Detailed specifications for each competition challenge.
 
 **Contents**
+- [Overview](#overview)
 - [ASR](#asr)
+  - [Track variations](#track-variations)
+  - [Scoring](#scoring)
+  - [Input](#input)
+  - [Output](#output)
 - [CV](#cv)
+  - [Track variations](#track-variations-1)
+  - [Scoring](#scoring-1)
+  - [Input](#input-1)
+  - [Output](#output-1)
 - [OCR](#ocr)
-  - [Training Data](#training-data)
-    - [hOCR format](#hocr-format)
+  - [Document layouts](#document-layouts)
+  - [Training data](#training-data)
+  - [Track variations](#track-variations-2)
+  - [Scoring](#scoring-2)
+  - [Input](#input-2)
+  - [Output](#output-2)
 - [RL](#rl)
   - [Observation Space](#observation-space)
   - [Action Space](#action-space)
   - [Rewards](#rewards)
   - [Notes](#notes)
+  - [Track variations](#track-variations-3)
+  - [Scoring](#scoring-3)
+  - [Input](#input-3)
+  - [Output](#output-3)
+
+## Overview
+
+Your TIL-AI 2025 mission consists of four challenges across distinct fields of study in artificial intelligence: automatic speech recognition (ASR), computer vision (CV), optical character recognition (OCR), and reinforcement learning (RL).
+
+A copy of the interface formats is provided in the `README.md` file in each model's directory in the [`til-ai/til-25`](https://github.com/til-ai/til-25) template repository. These copies are provided for your convenience; if there is a conflict in meaning between the copy in `README.md` and the specifications in this document, this document shall take precedence.
 
 ## ASR
 
-i/o specs, tech details, etc. the readme inside the actual repo shldnt be ludicrously long
+Your Automatic Speech Recognition challenge is to transcribe a noisy recording of speech.
+
+Given an audio file, your model is expected to produce a text transcript of what was spoken.
+
+All speech will be in English, but the speaker may speak with a variety of accents. In each audio file, there is only one speaker.
+
+### Track variations
+
+### Scoring
+
+Your ASR model is scored based on the accuracy of its transcript. The score is calculated by... TODO
+
+<details>
+
+<summary>Interface formats</summary>
+
+### Input
+
+The input is sent via a POST request to the `/asr` route on port `5001`.
+
+The input is a JSON object with this structure:
+
+```JSON
+{
+  "instances": [
+    {
+      "key": 0,
+      "b64": "BASE64_ENCODED_AUDIO"
+    },
+    ...
+  ]
+}
+```
+
+The `"b64"` key of each object in `"instances"` contains a base-64 encoded WAV audio file, single channel, sampled at 16 kHz. The audio is English speech to be transcribed.
+
+The length of the `"instances"` array is indeterminate.
+
+### Output
+
+Your route handler function must return a `dict` with this structure:
+
+```Python
+{
+    "predictions": [
+        "Predicted transcript.",
+        ...
+    ]
+}
+```
+
+Each string in `"predictions"` is the ASR transcription for the corresponding audio file.
+
+The order of predictions in `"predictions"` must be the same as the order of objects in the `"instances"` object in the input JSON. There must be one prediction for every input.
+
+</details>
 
 ## CV
 
-zero, one, or more
+Your CV challenge is to detect and classify objects in an image.
 
+Given an image of a scene, your model is expected to produce the bounding box and predicted category of every occurrence an object belonging to the Target List. Your output is expected to contain the following values:
 
-List of 4 integers corresponding to the bounding box of target identified by the caption within the image in left-top-width-height (LTWH) format.
+* $(x, y)$: The coordinates (in pixels) of the top-left corner of the predicted bounding box.
+* $(w, h)$: The width and height (in pixels) of the predicted bounding box.
+* `category_id`: The index of the predicted category in the Target List.
 
-Example: `[764, 420, 80, 60]`
+For the purposes of your CV output, treat all bounding box coordinates as being zero-indexed. That is, $(x, y) = (0, 0)$ means the top-left corner of the bounding box is at the top-left corner of the image. $x$ is the horizontal axis and $y$ is the vertical.
 
-        You should return a list of predictions in this format:
+TODO target list
 
-        ```
+There may be zero, one, or more targets in each scene.
+
+### Track variations
+
+### Scoring
+
+Scoring... TODO
+
+<details>
+
+<summary>Interface formats</summary>
+
+### Input
+
+The input is sent via a POST request to the `/cv` route on port `5002`.
+
+The input is a JSON object with this structure:
+
+```JSON
+{
+  "instances": [
+    {
+      "key": 0,
+      "b64": "BASE64_ENCODED_IMAGE"
+    },
+    ...
+  ]
+}
+```
+
+The `"b64"` key of each object in `"instances"` contains a base-64 encoded JPG image, at a size of 1520 by 870 pixels (width by height), with 3-channel (RGB) 8-bit color depth. The image is a scene in which to perform object detection and classification.
+
+The length of the `"instances"` array is indeterminate.
+
+### Output
+
+Your route handler function must return a `dict` with this structure:
+
+```Python
+{
+    "predictions": [
         [
             {
                 "bbox": [x, y, w, h],
                 "category_id": category_id
             },
             ...
-        ]
-        ```
+        ],
+        ...
+    ]
+}
+```
 
-        where:
-        - `(x, y)` are the coordinates of the top left corner of the predicted
-          bounding box,
-        - `(w, h)` are its width and height in pixels, and
-        - `category_id` is the index of the predicted category of the enclosed
-          object.
+Where `x`, `y`, `w`, `h`, and `category_id` are of type `int`, representing the coordinates, dimensions, and predicted category of each detected object.
 
-        Note that all bounding box coordinates are 0-indexed. That is, if
-        `(x, y) == (0, 0)` then the top left corner of your bounding box is the
-        top left corner of the image.
+Your model is expected to output predictions for every object (of which there may be zero, one, or multiple) in each image scene. If your model detects no objects in a scene, your handler should output an empty list for the corresponding prediction.
 
+The order of predictions in `"predictions"` must match the order in the `"instances"` object in the input JSON. There must be one prediction for every input.
+
+</details>
 
 ## OCR
 
-Text contained within the document.
+Your OCR challenge is to read text in a scanned document.
 
-### Training Data
+Given an image of a scanned document, your model is expected to produce a single string transcription of the contents of the document.
 
-Provided with each image are also word/line/paragraph bounding boxes for use in training your OCR models. These are provided in `hocr` format, but they should be readily convertible to other formats as necessary.
+fonts
 
-#### hOCR format
+scanned not skewed. rotations?
 
-See the [Wikipedia article on the hOCR format](https://en.wikipedia.org/wiki/HOCR) for additional details.
+english, numerals and punctuation present
 
+### Document layouts
+
+### Training data
+
+Provided with each image are word-, line-, and paragraph-level bounding boxes which you can use to train your OCR model. This data is provided in hOCR format, though you can easily convert it to other formats as necessary. [Read more about hOCR.](https://en.wikipedia.org/wiki/HOCR)
+
+### Track variations
+
+### Scoring
+
+TODO
+
+<details>
+
+<summary>Interface formats</summary>
+
+### Input
+
+The input is sent via a POST request to the `/ocr` route on port `5003`.
+
+The input is a JSON object with this structure:
+
+```JSON
+{
+  "instances": [
+    {
+      "key": 0,
+      "b64": "BASE64_ENCODED_IMAGE"
+    }
+  ]
+}
+```
+
+The `"b64"` key of each object in `"instances"` contains a base-64 encoded JPG image, at a size of 2481 by 3544 pixels (width by height), with single-channel (grayscale) 8-bit color depth. The image is a scan of a document containing text.
+
+The length of the `"instances"` array is indeterminate.
+
+### Output
+
+Your route handler function must return a `dict` with this structure:
+
+```Python
+{
+    "predictions": [
+        "Predicted transcript one.",
+        "Predicted transcript two."
+    ]
+}
+```
+
+Each string in `"predictions"` is the OCR prediction for the corresponding image.
+
+The order of predictions in `"predictions"` must match the order in the `"instances"` object in the input JSON. There must be one prediction for every input.
+
+</details>
 
 ## RL
 
@@ -135,3 +310,54 @@ For the Semi-Finals or Grand Finals, the scoring will be similar, but the exact 
 ### Notes
 
 The container containing your trained RL agent is likely to be independent of the environment, and thus can have a more limited set of requirements/packages installed solely for inference.
+
+### Track variations
+
+### Scoring
+
+<details>
+
+<summary>Interface formats</summary>
+
+### Input
+
+The input is sent via a POST request to the `/rl` route on port `5004`.
+
+The input is a JSON object with this structure:
+
+<!-- TODO: update this and delete this comment. -->
+
+```JSON
+{
+  "instances": [
+    {
+      "observation": {
+        "ryan": 0,
+        "todo": "this"
+      }
+    }
+  ]
+}
+```
+
+The observation is a representation of the inputs the agent senses in its environment. See the [challenge specifications](https://github.com/til-ai/til-25/wiki/Challenge-specifications) in the Wiki for the meaning of each key.
+
+The length of the `"instances"` array is 1.
+
+### Output
+
+Your route handler function must return a `dict` with this structure:
+
+```Python
+{
+    "predictions": [
+        {
+            "action": 0
+        }
+    ]
+}
+```
+
+The action is an integer representing the next movement your agent intends to take. See the [challenge specifications](https://github.com/til-ai/til-25/wiki/Challenge-specifications) in the Wiki for the possible values.
+
+</details>
