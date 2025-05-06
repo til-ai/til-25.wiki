@@ -88,7 +88,7 @@ git submodule update --init
 ```
 
 > [!WARNING]
-> Don't delete or modify anything in the submodule folders (`til-25-finals/` and `til-25-environment/`), or edit the `.gitmodules` file. These are relied upon by TIL-AI tools to do things like test your models and pull updates for Finals.
+> Don't delete or modify anything in the submodule folders (`til-25-finals/` and `til-25-environment/`), or edit the `.gitmodules` file. These are relied upon by TIL-AI tools to do things like test your models and pull updates for Finals. You can add new submodules if you wish.
 
 Git is a useful tool for tracking the history of your code and protecting against accidents. You can read some of our suggestions for using Git in [Pro tips](Pro-tips).
 
