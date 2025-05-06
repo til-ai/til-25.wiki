@@ -8,6 +8,7 @@ Welcome, Guardian! This is your first-time setup guide to get you up and running
 - [Set up your development environment](#set-up-your-development-environment)
   - [About Python virtual environments](#about-python-virtual-environments)
 - [For power users](#for-power-users)
+- [Further reading](#further-reading)
 
 ## Prerequisites
 
@@ -155,3 +156,13 @@ If you'd like to stick to your favorite local dev tools like Visual Studio Code,
 Alternatively, a simpler but slightly more manual method is to clone the repo locally using Git, then push and pull between your local machine and the Vertex AI Workbench.
 
 Even if you prefer to develop locally, we recommend against [submitting your images](Submitting-models) for evaluation from your local machine. Run the command from either the Vertex AI web interface or via SSH. Your Vertex AI Workbench is already set up with the tools and permissions to run submission seamlessly. If you insist, you can configure your local `gcloud` to act as your team's service account, but we don't recommend it.
+
+## Further reading
+
+* About Git: https://docs.github.com/en/get-started/using-git/about-git
+* About GitHub repositories: https://docs.github.com/en/repositories/creating-and-managing-repositories/about-repositories
+* Inviting collaborators to private GitHub repositories: https://docs.github.com/en/account-and-profile/setting-up-and-managing-your-personal-account-on-github/managing-access-to-your-personal-repositories/inviting-collaborators-to-a-personal-repository
+* About GitHub personal access tokens: https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/managing-your-personal-access-tokens
+* About Git submodules: https://www.atlassian.com/git/tutorials/git-submodule
+* About Python virtual environments: https://realpython.com/python-virtual-environments-a-primer/
+* Access Google Vertex AI JupyterLab through SSH: https://cloud.google.com/vertex-ai/docs/workbench/instances/ssh-access
