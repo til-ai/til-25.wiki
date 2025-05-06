@@ -1,4 +1,10 @@
-After building your Docker image, you should test it locally before submitting.
+After building a Docker image for your model, you can run it locally to test your code and model.
+
+**Contents**
+- [Prerequisites](#prerequisites)
+- [Running your Docker image](#running-your-docker-image)
+- [Testing your model](#testing-your-model)
+- [Further reading](#further-reading)
 
 ## Prerequisites
 
@@ -6,7 +12,7 @@ You should already have built your Docker image, following the instructions in [
 
 ## Running your Docker image
 
-**Overview**: To test your image, use Docker to get it up and running.
+**Overview**: To test your image, use Docker to start a container and run your image.
 
 An image is just a collection of files. To make it run, we need to tell Docker to start it up in a container.
 
@@ -37,12 +43,12 @@ Here are the ports for each model, and our suggestion for whether to include the
 | OCR   | 5003:5003 | include      |
 | RL    | 5004:5004 | omit         |
 
-After you run your image, you can run `docker ps` to see a list of running containers. You can run `docker ps -a` to see a list of all containers, running or not.
+After you run your image, you can run `docker ps` to see a list of running containers. You can use `docker ps -a` to see a list of all containers, running or not.
 
 > [!NOTE]
 > Containers and images are not the same. Images are the snapshots of code, dependencies, and other files that you build from your source code. Containers can be thought of as running instances of images. Don't confuse the two. [Learn more.](https://circleci.com/blog/docker-image-vs-container/)
 
-## Testing your script
+## Testing your model
 
 **Overview**: Now that your container is running, we can send requests to it and score its predictions.
 
@@ -52,12 +58,20 @@ The `test/` directory in the template repo contains Python files that test and s
 python test/test_asr.py
 ```
 
-todo: write more stuff. is output saved somewhere? can see errors?
+This will take a while to test your model's performance using your local testing dataset. If there are any errors, you'll see them too. After testing is done, you can see your model's performance as a score. This score will give you a good idea of how your model might perform on the hidden evaluation dataset after you submit it.
 
-When you're done, shut down (kill) your container. First, use `docker ps` to list the running Docker containers, and find the ID of the one you want to shut down. Then, run:
+> [!IMPORTANT]
+> Testing your model locally is only for you to see whether your code works and how your model performs. It doesn't upload your model or record your score in the leaderboard. You must [submit your model](Submitting-models) for the score to count.
+
+When you're done, shut down (kill) your container. First, use `docker ps` to list the running Docker containers, and find the ID of the one you want to shut down. Then, tell Docker to shut down the container.
 
 ```bash
 docker kill CONTAINER_ID
 ```
 
-If you're happy with the results, you're good to move onto submission.
+If you're happy with the results, you can [submit your model](Submitting-models).
+
+## Further reading
+
+* Running Docker containers: https://docs.docker.com/engine/containers/run
+* Docker images vs. containers: https://circleci.com/blog/docker-image-vs-container/

@@ -156,3 +156,4 @@ my-team-ocr      latest    ac2e140d85b4    1 minute ago    188MB
 * Docker overview from Docker: https://docs.docker.com/get-started/docker-overview/
 * `requirements.txt` explained: https://www.freecodecamp.org/news/python-requirementstxt-explained/
 * Dockerfile overview: https://docs.docker.com/build/concepts/dockerfile/
+* Building Docker images: https://docs.docker.com/get-started/docker-concepts/building-images/
