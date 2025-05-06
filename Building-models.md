@@ -152,7 +152,7 @@ my-team-ocr      latest    ac2e140d85b4    1 minute ago    188MB
 
 ## Further reading
 
-* TIL-AI Curriculum unit on Docker: https://drive.google.com/drive/folders/1C-BP9-9_yfsV0AHtiIz-LM76FHoBTJh9?usp=sharing
+* TIL-AI Curriculum unit on Docker: https://drive.google.com/drive/folders/1C-BP9-9_yfsV0AHtiIz-LM76FHoBTJh9
 * Docker overview from Docker: https://docs.docker.com/get-started/docker-overview/
 * `requirements.txt` explained: https://www.freecodecamp.org/news/python-requirementstxt-explained/
 * Dockerfile overview: https://docs.docker.com/build/concepts/dockerfile/
