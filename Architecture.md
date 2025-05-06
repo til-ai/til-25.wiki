@@ -1,10 +1,6 @@
 Understand how the software and hardware infrastructure behind TIL-AI is designed.
 
-## Intro
-
 This information is not crucially important for participants to know, so if you're in a hurry, you can skip this one. However, understanding how the system works and its specifications can help you make better decisions about how to design your solutions.
-
-We'll give a brief overview of how the software and hardware for this year's TIL-AI are designed.
 
 ## Server architecture
 
@@ -28,6 +24,6 @@ In the Semifinals and Finals, teams will have access to a Linux machine with:
 - CUDA 12.8
 
 > [!TIP]
-> It's probably not a good idea to find the absolute largest possible models during Qualifiers, because come Semifinals and Finals, all your models need to run simultaneously on the hardware provided. Be sure to test your submissions to ensure they all fit into the available VRAM of your machine.
+> It's not a good idea to find the absolute largest possible models during Qualifiers, because come Semifinals and Finals, all your models need to run simultaneously on the hardware provided. Be sure to test your submissions to ensure they all fit into the available VRAM of your machine.
 
-The GPU for Semifinals and Finals is based on the new [Blackwell](https://en.wikipedia.org/wiki/Blackwell_(microarchitecture)) architecture, which uses **CUDA 12.8**. Be careful about adjusting low-level configurations that depend on specific driver versions or hardware &mdash; your images in Qualifiers, running on the online environment, might not work seamlessly on Finals hardware, and you might not have enough time to fix it.
+The GPU for Semifinals and Finals is based on the [Blackwell](https://en.wikipedia.org/wiki/Blackwell_(microarchitecture)) architecture, which uses **CUDA 12.8**. Be careful about adjusting low-level configurations that depend on specific driver versions or hardware &mdash; your images in Qualifiers, running on the online environment, might not work seamlessly on Finals hardware, and you might not have enough time to fix it.

@@ -6,7 +6,7 @@ You should already have set up your Vertex AI Workbench.
 
 You should also have code and models that are ready to be tested or submitted.
 
-It might be helpful for you to understand why you're doing these steps, and how they relate to the overall architecture of the TIL-AI system. You can read about this in [Architecture]() (TK link).
+It might be helpful for you to understand why you're doing these steps, and how they relate to the overall architecture of the TIL-AI system. You can read about this in [Architecture](Architecture).
 
 ## Build your Docker image
 
@@ -24,9 +24,7 @@ You'll start with a `Dockerfile`, which describes how to build your image (such 
 
 When Docker builds an image, you can think of it like you're creating a whole new computer with only what you need inside it. That means Docker needs to set it up with a base image, copy your files over, and run commands like `pip install` to install your dependencies. You tell Docker how to build your image in the `Dockerfile`.
 
-[We have a Docker module in the TIL-AI Curriculum.]() TK link
-
-[Learn more about Docker.](https://docs.docker.com/get-started/docker-overview/)
+[The TIL-AI Curriculum has a unit on Docker.](https://drive.google.com/drive/folders/1C-BP9-9_yfsV0AHtiIz-LM76FHoBTJh9?usp=sharing) [Docs from Docker.](https://docs.docker.com/get-started/docker-overview/)
 
 ---
 
@@ -118,7 +116,7 @@ my-team-ocr      latest    ac2e140d85b4    1 minute ago    188MB
 ```
 
 > [!TIP]
-> Although it's not necessary for submission, you should `docker run` your image locally to test it before submitting for evaluation. You'll get a sample score and you can catch errors early on. We've written a [Local testing]() (TK link) guide.
+> Although it's not necessary for submission, you should `docker run` your image locally to test it before submitting for evaluation. You'll get a sample score and you can catch errors early on. We've written a [Local testing](Local-testing) guide.
 
 ## Submit your image
 

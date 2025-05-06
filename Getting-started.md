@@ -16,7 +16,7 @@ Find the instance for your team (you can use the filter to search by your team I
 
 Your JupyterLab environment should open after your instance starts up, which may take a few minutes.
 
-The icon to the left of your instance name indicates its status. A green tick means it's started and running, and a grey square means it's stopped. We recommend you manually stop your instance when no one in your team is using it; learn more at [Pro tips]() TK Link.
+The icon to the left of your instance name indicates its status. A green tick means it's started and running, and a grey square means it's stopped. We recommend you manually stop your instance when no one in your team is using it; learn more at [Pro tips](Pro-tips).
 
 ## Check out the template
 
@@ -81,7 +81,7 @@ And now you're done! Your Vertex AI Workbench now contains all the files in your
 </details>
 
 > [!TIP]
-> Git is a useful tool for tracking the history of your code and protecting against accidents. You can read some of our suggestions for using Git in [Pro tips]() TK Link.
+> Git is a useful tool for tracking the history of your code and protecting against accidents. You can read some of our suggestions for using Git in [Pro tips](Pro-tips).
 
 ## Set up your development environment
 
@@ -131,7 +131,7 @@ pip install -r requirements-dev.txt
 > [!TIP]
 > Virtual environments isolate your dependencies. If different parts of your project need conflicting versions of libraries, you can create multiple virtual environments and switch between them. If you're doing this, make sure you check which environment is active before running or installing dependencies.
 
-And now you're all set up, so get coding! You can take a look at [Pro tips]() to see some of our suggestions for supercharging your workflow, and [Building and submitting]() to see how to get your models submitted and evaluated. TK links
+And now you're all set up, so get coding! You can take a look at [Pro tips](Pro-tips) to see some of our suggestions for supercharging your workflow, and [Building models](Building-models) to see how to get your models submitted and evaluated.
 
 ## For power users
 
@@ -143,4 +143,4 @@ If you'd like to stick to your favorite local dev tools like Visual Studio Code,
 
 Alternatively, a simpler but slightly more manual method is to clone the repo locally using Git, then push and pull between your local machine and the Vertex AI Workbench.
 
-Even if you prefer to develop locally, we recommend against [submitting your images]() (TK LINK) for evaluation from your local machine. Run the command from either the Vertex AI web interface or via SSH. Your Vertex AI Workbench is already set up with the tools and permissions to run submission seamlessly. If you insist, you can configure your local `gcloud` to act as your team's service account, but we don't recommend it.
+Even if you prefer to develop locally, we recommend against [submitting your images](Submitting-models) for evaluation from your local machine. Run the command from either the Vertex AI web interface or via SSH. Your Vertex AI Workbench is already set up with the tools and permissions to run submission seamlessly. If you insist, you can configure your local `gcloud` to act as your team's service account, but we don't recommend it.

@@ -2,7 +2,7 @@ After building your Docker image, you should test it locally before submitting.
 
 ## Prerequisites
 
-You should already have built your Docker image, following the instructions in [Building and submitting]() (TK link).
+You should already have built your Docker image, following the instructions in [Building models](Building-models).
 
 ## Running your Docker image
 
