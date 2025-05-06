@@ -1,0 +1,15 @@
+**Basics**
+* [Getting started](Getting-started)
+* [Building models](Building-models)
+* [Local testing](Local-testing)
+* [Submitting models](Submitting-models)
+* [Challenge specifications](Challenge-specifications)
+
+**Troubleshooting**
+* [Common mistakes](Common-mistakes)
+* [Known issues](Known-issues)
+
+**Diving deeper**
+* [Pro tips](Pro-tips)
+* [Architecture](Architecture)
+* [Discussion](Discussion)
