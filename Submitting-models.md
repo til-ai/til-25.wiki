@@ -46,8 +46,8 @@ Here are the flags you need to pass to `gcloud ai models upload`:
 * `--display-name`: The name of your image.
 * `--container-image-uri`: The full URI of your container image on Artifact Registry, including the image ref.
 * `--container-health-route`: `/health`
-* `--container-predict-route`: The prediction endpoint route in your model server. This is different for each model; check the `Dockerfile` for the correct value.
-* `--container-ports`: The port on which your server is listening. This is different for each model; check the `Dockerfile` for the correct value.
+* `--container-predict-route`: The prediction endpoint route in your model server. This is different for each model; check the [Challenge specifications](Challenge-specifications) for the interface format.
+* `--container-ports`: The port on which your server is listening. This is different for each model; check the [Challenge specifications](Challenge-specifications) for the interface format.
 * `--version-aliases`: `default`
 
 If you're submitting locally, you need to authenticate your local `gcloud` client as your team's service account, using `gcloud auth activate-service-account`. You'll also have to authenticate Docker to your team's Artifact Registry repository by following [these instructions](https://cloud.google.com/artifact-registry/docs/docker/authentication). Your team's service account email address follows the naming scheme `svc-{team_id}@til-ai-2025.iam.gserviceaccount.com`.
