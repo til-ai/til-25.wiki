@@ -77,6 +77,7 @@ Once you have your token, you can use it to authenticate the Git client in your 
 Now that you're able to authenticate your Git client, we can clone your copy of the template repo and set it up. Open a terminal in your Vertex AI Workbench, and run this.
 
 ```bash
+cd /home/jupyter/
 git clone https://github.com/your-github-username/your-repo-name.git
 ```
 

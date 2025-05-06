@@ -21,7 +21,7 @@ If you're just getting started, your first step is [Getting started](Getting-sta
 * [RL with `til_environment`](RL-with-til_environment)
 
 **Troubleshooting**
-* [Common mistakes](Common-mistakes)
+* [Common problems](Common-problems)
 * [Known issues](Known-issues)
 
 **Diving deeper**
