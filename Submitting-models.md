@@ -30,7 +30,7 @@ This will push your model to Google Artifact Registry and submit it for evaluati
 
 ## For power users
 
-Using the `til` CLI is the best option for the vast majority of participants. While you can avoid `til submit` by running its constituent steps manually, there is almost never a reason to do so.
+Using the `til` CLI is the best option for the vast majority of participants. Though you can avoid `til submit` by running its constituent steps manually, there is almost never a need to do so.
 
 The one exception is if you prefer to train your models on your local machine, in which case your images will be built entirely locally, and you'll want to submit your model directly from there. If you're only using your local machine to write code, while your training still takes place on Vertex AI, you won't need to do this. Since this section is for participants who are already familiar with AI development, we'll gloss over some beginner-level details.
 
@@ -50,7 +50,7 @@ Here are the flags you need to pass to `gcloud ai models upload`:
 * `--container-ports`: The port on which your server is listening. This is different for each model; check the `Dockerfile` for the correct value.
 * `--version-aliases`: `default`
 
-If you're submitting locally, you need to authenticate your local `gcloud` client as your team's service account, using `gcloud auth activate-service-account`. You'll also have to authenticate Docker to your team's Artifact Registry repository by following [these instructions](https://cloud.google.com/artifact-registry/docs/docker/authentication). Your team's service account email address follows the naming scheme `svc-{team_id}@til-ai-2025.iam.gserviceaccount.com`. You'll also need to authenticate
+If you're submitting locally, you need to authenticate your local `gcloud` client as your team's service account, using `gcloud auth activate-service-account`. You'll also have to authenticate Docker to your team's Artifact Registry repository by following [these instructions](https://cloud.google.com/artifact-registry/docs/docker/authentication). Your team's service account email address follows the naming scheme `svc-{team_id}@til-ai-2025.iam.gserviceaccount.com`.
 
 ## Further reading
 

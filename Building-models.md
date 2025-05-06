@@ -149,8 +149,7 @@ REPOSITORY       TAG       IMAGE ID        CREATED         SIZE
 my-team-ocr      latest    ac2e140d85b4    1 minute ago    188MB
 ```
 
-> [!TIP]
-> Although it's not necessary for submission, you should `docker run` your image locally to test it before submitting for evaluation. You'll get a sample score and you can catch errors early on. We've written a [Local testing](Local-testing) guide.
+The next step is to [test your image locally](Local-testing).
 
 ## Further reading
 

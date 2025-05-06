@@ -26,7 +26,7 @@ Find the instance for your team (you can use the filter to search by your team I
 
 Your JupyterLab environment should open after your instance starts up, which may take a few minutes.
 
-The icon to the left of your instance name indicates its status. A green tick means it's started and running, and a grey square means it's stopped. We recommend you manually stop your instance when no one in your team is using it; learn more at [Pro tips](Pro-tips).
+The icon to the left of your instance name indicates its status. A green tick means it's started and running, and a grey square means it's stopped. We recommend you manually stop your instance when no one in your team is using it; learn more at [Pro tips](Pro-tips#using-vertex-ai).
 
 ## Clone the template repo
 
@@ -90,7 +90,7 @@ git submodule update --init
 > [!WARNING]
 > Don't delete or modify anything in the submodule folders (`til-25-finals/` and `til-25-environment/`), or edit the `.gitmodules` file. These are relied upon by TIL-AI tools to do things like test your models and pull updates for Finals. You can add new submodules if you wish.
 
-Git is a useful tool for tracking the history of your code and protecting against accidents. You can read some of our suggestions for using Git in [Pro tips](Pro-tips).
+Git is a useful tool for tracking the history of your code and protecting against accidents. You can read some of our suggestions for using Git in [Pro tips](Pro-tips#track-history-and-prevent-accidents-with-git).
 
 ## Set up your development environment
 
@@ -144,19 +144,19 @@ One of the dependencies that's installed by pip from `requirements-dev.text` is 
 > [!TIP]
 > Virtual environments isolate your dependencies. If different parts of your project need conflicting versions of libraries, you can create multiple virtual environments and switch between them. If you're doing this, make sure you check which environment is active before running or installing dependencies.
 
-And now you're all set up, so get coding! Take a peak at the sidebar (on the right) to see what other basics you need to know.
+And now you're all set up, so get coding! Take a peek at the sidebar (on the right) to see what other basics you need to know.
 
 ## For power users
 
 This section isn't necessary to get your environment set up. But, we know there are lots of power users amongst our participants who'd like to use their own workflows for development. Since this section is for them, we'll assume a more experienced audience here.
 
-If you're annoyed by having to repeatedly log in to Git, you can install the GitHub CLI, `gh` using `apt-get`. Then, you can `gh auth login` once with your PAT, and your credentials will be persisted. If you do this, remember that your Vertex AI Workbench is shared between all your teammates, so when you log in, they'll be logged in with your PAT too. This also means only one member of your team can be logged in at a time. You can log out using `gh auth logout`.
+If you're annoyed by having to repeatedly authenticate Git commnads, you can install the GitHub CLI, `gh` using `apt-get`. Then, you can `gh auth login` once with your PAT, and your credentials will be persisted. If you do this, remember that your Vertex AI Workbench is shared between all your teammates, so when you log in, they'll be logged in with your PAT too. This also means only one member of your team can be logged in at a time. You can log out using `gh auth logout`.
 
 If you'd like to stick to your favorite local dev tools like Visual Studio Code, you can [SSH into your JupyterLab instance](https://cloud.google.com/vertex-ai/docs/workbench/instances/ssh-access) in your Vertex AI Workbench. Most code editors have extensions that let you develop remotely via SSH; [here's one for VS Code](https://code.visualstudio.com/docs/remote/ssh).
 
 Alternatively, a simpler but slightly more manual method is to clone the repo locally using Git, then push and pull between your local machine and the Vertex AI Workbench.
 
-Even if you prefer to develop locally, we recommend against [submitting your images](Submitting-models) for evaluation from your local machine. Run the command from either the Vertex AI web interface or via SSH. Your Vertex AI Workbench is already set up with the tools and permissions to run submission seamlessly. If you insist, you can configure your local `gcloud` to act as your team's service account, but we don't recommend it.
+Even if you prefer to develop locally, we recommend against [submitting your models](Submitting-models) for evaluation from your local machine. Run the command from either the Vertex AI web interface or via SSH. Your Vertex AI Workbench is already set up with the tools and permissions to run submission seamlessly. If you really feel the need to do so, we've written [a brief guide](Submitting-models#for-power-users).
 
 ## Further reading
 
