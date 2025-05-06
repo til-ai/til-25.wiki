@@ -1,5 +1,15 @@
 Once your source code is ready for testing and submission, your first step is to use Docker to build your model image.
 
+**Contents**
+- [Prerequisites](#prerequisites)
+- [Configure your build](#configure-your-build)
+  - [About Docker](#about-docker)
+  - [Managing your dependencies](#managing-your-dependencies)
+  - [Offlining your image](#offlining-your-image)
+  - [Writing your `Dockerfile`](#writing-your-dockerfile)
+- [Build your image](#build-your-image)
+- [Further reading](#further-reading)
+
 ## Prerequisites
 
 You should already have set up your Vertex AI Workbench.
@@ -8,7 +18,7 @@ You should also have code and models that are ready to be tested or submitted.
 
 It might be helpful for you to understand why you're doing these steps, and how they relate to the overall architecture of the TIL-AI system. You can read about this in [Architecture](Architecture).
 
-## Build your Docker image
+## Configure your build
 
 **Overview**: We'll use Docker to containerize your code, dependencies, and assets (like model weights) into a Docker image.
 
@@ -24,15 +34,13 @@ You'll start with a `Dockerfile`, which describes how to build your image (such 
 
 When Docker builds an image, you can think of it like you're creating a whole new computer with only what you need inside it. That means Docker needs to set it up with a base image, copy your files over, and run commands like `pip install` to install your dependencies. You tell Docker how to build your image in the `Dockerfile`.
 
-[The TIL-AI Curriculum has a unit on Docker.](https://drive.google.com/drive/folders/1C-BP9-9_yfsV0AHtiIz-LM76FHoBTJh9?usp=sharing) [Docs from Docker.](https://docs.docker.com/get-started/docker-overview/)
+[The TIL-AI Curriculum has a unit on Docker.](https://drive.google.com/drive/folders/1C-BP9-9_yfsV0AHtiIz-LM76FHoBTJh9?usp=sharing)
 
 ---
 
 </details>
 
 Each model you submit will be built into a separate Docker image, which will be run together and communicate via their exposed network endpoints.
-
-Most of the Docker setup is already done for you in the `til-ai/til-25` template repository. The existing `Dockerfile` is already functional; it sets up your image with the right base image and settings, installs your dependencies, copies your `src/` folder, and sets up your network endpoint. If you know what you're doing and wish to modify your `Dockerfile`, you're welcome to do so.
 
 <details>
 
@@ -65,7 +73,7 @@ Remember that each of your model submissions are built into separate images. Hen
 
 Your Docker container won't have access to the Internet when it's being evaluated, so make sure you download your model weights into your `src/` folder before building with Docker.
 
-Here's an example. If you see something in your code like this, where you call `.from_pretrained()` using the name of a model ID from Hugging Face, this won't work upon submission, because it can't access [huggingface.co](https://huggingface.co).
+Here's an example. If you see something in your code like this, where you call `.from_pretrained()` using a model ID from Hugging Face, this won't work upon submission, because it can't access [huggingface.co](https://huggingface.co).
 
 ```Python
 from transformers import AutoTokenizer, AutoModel
@@ -84,8 +92,8 @@ AutoModel.from_pretrained("distilbert-base-uncased", cache_dir="src/models/disti
 After that, you should find your base weights inside your `src/models/` directory. Then, change your source code to reference the local file path instead of the model ID on Hugging Face.
 
 ```Python
-tokenizer = AutoTokenizer.from_pretrained("distilbert-base-uncased")
-model = AutoModel.from_pretrained("distilbert-base-uncased")
+tokenizer = AutoTokenizer.from_pretrained("src/models/distilbert-base-uncased")
+model = AutoModel.from_pretrained("src/models/distilbert-base-uncased")
 ```
 
 You can choose whichever filepath you like to save your model weights. However, we recommend naming the final folder `models/` because we've added this path to the template's `.gitignore`, which tells Git not to track it. You shouldn't commit large files like model weights, training data, and results to Git. You can, of course, choose whatever folder name you like and add it to `.gitignore` yourself.
@@ -93,6 +101,30 @@ You can choose whichever filepath you like to save your model weights. However, 
 ---
 
 </details>
+
+<details>
+
+<summary>You might also need to edit your <code>Dockerfile</code>.</summary>
+
+### Writing your `Dockerfile`
+
+The `Dockerfile` provides Docker with step-by-step instructions for building your image.
+
+The `til-ai/til-25` template repository already provides a `Dockerfile` for each model. It uses a common base image for ML tasks, configures your environment, installs your dependencies, copies your `src/` directory, and starts your model server.
+
+Here are some things you might wish to change:
+
+* Use a different base image if the default one doesn't work for you by editing the `FROM` step.
+* If you need to copy directories besides `src`, add another `COPY` step.
+  * You should store model weights adjacent to `src/`, not inside it. We recommend `asr/models/` (which is already in `.gitignore`).
+
+[Read more about `Dockerfile`.](https://docs.docker.com/build/concepts/dockerfile/)
+
+---
+
+</details>
+
+## Build your image
 
 You're now ready to build your Docker image. First, `cd` into the directory you want to build, such as `asr`, `ocr`, etc. Then, build the image using Docker with an image name and (optionally) an image tag. Your image name should follow the format `TEAM_ID-CHALLENGE`.
 
@@ -117,3 +149,10 @@ my-team-ocr      latest    ac2e140d85b4    1 minute ago    188MB
 
 > [!TIP]
 > Although it's not necessary for submission, you should `docker run` your image locally to test it before submitting for evaluation. You'll get a sample score and you can catch errors early on. We've written a [Local testing](Local-testing) guide.
+
+## Further reading
+
+* TIL-AI Curriculum unit on Docker: https://drive.google.com/drive/folders/1C-BP9-9_yfsV0AHtiIz-LM76FHoBTJh9?usp=sharing
+* Docker overview from Docker: https://docs.docker.com/get-started/docker-overview/
+* `requirements.txt` explained: https://www.freecodecamp.org/news/python-requirementstxt-explained/
+* Dockerfile overview: https://docs.docker.com/build/concepts/dockerfile/
