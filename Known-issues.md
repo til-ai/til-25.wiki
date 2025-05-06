@@ -1,0 +1,48 @@
+# Known issues
+
+Known faults and how to work around them.
+
+## Development Environment
+
+### Loading JupyterLab
+
+Sometimes, the JupyterLab environment can fail or become unresponsive. Forcing a hard browser refresh (`Ctrl-Shift-R` on Windows or `Cmd-Shift-R` on Mac) on your browser page usually solves this.
+
+### NVIDIA Driver not recognized
+
+Sometimes, the NVIDIA drivers stop being recognized on the instance. You can see this when you run the `nvidia-smi` command.
+
+Try re-installing the CUDA drivers.
+
+```bash
+sudo apt-get purge nvidia-*
+sudo apt-get update
+sudo apt-get autoremove
+```
+
+Stop and start the instance.
+
+```bash
+wget https://developer.download.nvidia.com/compute/cuda/12.4.1/local_installers/cuda-repo-debian10-12-4-local_12.4.1-550.54.15-1_amd64.deb
+sudo dpkg -i cuda-repo-debian10-12-4-local_12.4.1-550.54.15-1_amd64.deb
+sudo cp /var/cuda-repo-debian10-12-4-local/cuda-*-keyring.gpg /usr/share/keyrings/
+sudo add-apt-repository contrib
+sudo apt-get update
+sudo apt-get -y install cuda-toolkit-12-4
+sudo apt-get install -y cuda-drivers
+```
+
+At the last step (re-installing CUDA drivers), select "yes" for both prompts.
+
+If the issue persists, ping `@tech` from your team's private Discord channel.
+
+See also:
+
+- https://www.googlecloudcommunity.com/gc/Infrastructure-Compute-Storage/A100-GPU-VM-on-GCP-NVIDIA-SMI-has-failed-because-it-couldn-t/m-p/480629
+- https://developer.nvidia.com/cuda-downloads?target_os=Linux&target_arch=x86_64&Distribution=Debian&target_version=10&target_type=deb_local
+
+## Dependencies
+
+### `transformers`
+
+Versions of the Hugging Face `transformers` library `>4.37.0` may not work due to incompatibility with the `torch_xla` library on GCP instances. Unless you have a specific need otherwise, we recommend `transformers==4.37.0`, if you intend on using it.

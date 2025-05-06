@@ -1,0 +1,65 @@
+# Local testing
+
+After building your Docker image, you should test it locally before submitting.
+
+## Prerequisites
+
+You should already have built your Docker image, following the instructions in [Building and submitting]() (TK link).
+
+## Running your Docker image
+
+**Overview**: To test your image, use Docker to get it up and running.
+
+An image is just a collection of files. To make it run, we need to tell Docker to start it up in a container.
+
+If you a refresher on your existing images, run `docker image ls` and find the row corresponding to the image you want to test. Note the image name, which appears under `REPOSITORY`.
+
+```
+REPOSITORY       TAG       IMAGE ID        CREATED         SIZE
+my-team-ocr      latest    ac2e140d85b4    1 minute ago    188MB
+```
+
+Then, use Docker to containerize and run your image.
+
+```Bash
+docker run -p PORT --gpus all -d IMAGE_NAME:TAG
+
+# Example:
+docker run -p 5001:5001 --gpus all -d my-team-asr:latest
+```
+
+Let's break this down. The argument `-p` is the port on which the Docker container will listen for requests. `--gpus all` is an optional flag that tells Docker whether to enable GPUs; you don't need this for every image. Finally, `-d` tells Docker which image ref to run.
+
+Here are the ports for each model, and our suggestion for whether to include the `--gpus all` flag. If your model does not require GPU (as is the case for most RL models), your container runs far quicker and lighter without GPUs.
+
+| Model | `-p`      | `--gpus all` |
+| ----- | --------- | ------------ |
+| ASR   | 5001:5001 | include      |
+| CV    | 5002:5002 | include      |
+| OCR   | 5003:5003 | include      |
+| RL    | 5004:5004 | omit         |
+
+After you run your image, you can run `docker ps` to see a list of running containers. You can run `docker ps -a` to see a list of all containers, running or not.
+
+> [!NOTE]
+> Containers and images are not the same. Images are the snapshots of code, dependencies, and other files that you build from your source code. Containers can be thought of as running instances of images. Don't confuse the two. [Learn more.](https://circleci.com/blog/docker-image-vs-container/)
+
+## Testing your script
+
+**Overview**: Now that your container is running, we can send requests to it and score its predictions.
+
+The `test/` directory in the template repo contains Python files that test and score your models locally. To start, simply run the corresponding Python file:
+
+```bash
+python test/test_asr.py
+```
+
+todo: write more stuff. is output saved somewhere? can see errors?
+
+When you're done, shut down (kill) your container. First, use `docker ps` to list the running Docker containers, and find the ID of the one you want to shut down. Then, run:
+
+```bash
+docker kill CONTAINER_ID
+```
+
+If you're happy with the results, you're good to move onto submission.
