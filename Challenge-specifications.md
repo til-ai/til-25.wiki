@@ -1,4 +1,4 @@
-Detailed specifications for each competition challenge.
+# Detailed challenge specifications
 
 <details>
 
@@ -11,6 +11,7 @@ Detailed specifications for each competition challenge.
   - [Input](#input)
   - [Output](#output)
 - [CV](#cv)
+  - [Target list](#target-list)
   - [Track variations](#track-variations-1)
   - [Scoring](#scoring-1)
   - [Input](#input-1)
@@ -41,7 +42,7 @@ Your TIL-AI 2025 mission consists of four challenges across distinct fields of s
 
 This document provides the technical specifications for the four challenges. Its focus is on rigorously defining the design and requirements, not to provide a first-time guide for the TIL-AI mission for the uninitiated. For a non-technical introduction, take a look at the [Challenge Announcement]() TK LINK slides from the Opening Ceremony.
 
-A copy of the interface formats is provided in the `README.md` file in each model's directory in the [`til-ai/til-25`](https://github.com/til-ai/til-25) template repository. These copies are provided for your convenience; if there is a conflict in meaning between the copy in `README.md` and the specifications in this document, this document shall take precedence.
+A copy of the Input and output formats is provided in the `README.md` file in each model's directory in the [`til-ai/til-25`](https://github.com/til-ai/til-25) template repository. These copies are provided for your convenience; if there is a conflict in meaning between the copy in `README.md` and the specifications in this document, this document shall take precedence.
 
 ## ASR
 
@@ -59,7 +60,7 @@ Your ASR model is scored based on the accuracy of its transcript. The score is c
 
 <details>
 
-<summary>Interface formats</summary>
+<summary>Input and output formats</summary>
 
 ### Input
 
@@ -106,33 +107,52 @@ The order of predictions in `"predictions"` must be the same as the order of obj
 
 Your CV challenge is to detect and classify objects in an image.
 
-Given an image of a scene, your model is expected to produce the bounding box and predicted category of every occurrence an object belonging to the Target List. Your output is expected to contain the following values:
+Given an image, your model is expected to produce the bounding box and predicted category of every occurrence of an object belonging to a category in the [target list](#target-list). Each scene may contain zero or more targets.
 
-* $(x, y)$: The coordinates (in pixels) of the top-left corner of the predicted bounding box.
-* $(w, h)$: The width and height (in pixels) of the predicted bounding box.
-* `category_id`: The index of the predicted category in the Target List.
+Your output is expected to contain the following values:
+* $(x, y)$: The coordinates (in pixels) of the top-left corner of the predicted bounding box
+* $(w, h)$: The width and height (in pixels) of the predicted bounding box
+* `category_id`: The index of the predicted category in the target list
 
-For the purposes of your CV output, treat all bounding box coordinates as being zero-indexed. That is, $(x, y) = (0, 0)$ means the top-left corner of the bounding box is at the top-left corner of the image. $x$ is the horizontal axis and $y$ is the vertical.
+All bounding box coordinates should be zero-indexed; that is, $(x, y) = (0, 0)$ means the top-left corner of the bounding box is at the top-left corner of the image. $x$ is the horizontal coordinate and $y$ is the vertical.
 
-TODO target list
-
-There may be zero, one, or more targets in each scene.
+### Target list
+Category index|Object type
+-|-
+0|cargo aircraft
+1|commercial aircraft
+2|drone
+3|fighter jet
+4|fighter plane
+5|helicopter
+6|light aircraft
+7|missile
+8|truck
+9|car
+10|tank
+11|bus
+12|van
+13|cargo ship
+14|yacht
+15|cruise ship
+16|warship
+17|sailboat
 
 ### Track variations
 
+TODO.
+
 ### Scoring
 
-Scoring... TODO
+The accuracy score is calculated by mean average precision over IoU thresholds ranging from 0.5 to 0.95 with a stride of 0.05, otherwise known as mAP@.5:.05:.95. See [here](https://www.ultralytics.com/glossary/mean-average-precision-map) for details.
 
 <details>
 
-<summary>Interface formats</summary>
+<summary>Input and output formats</summary>
 
 ### Input
 
-The input is sent via a POST request to the `/cv` route on port `5002`.
-
-The input is a JSON object with this structure:
+The input is sent via a POST request to the `/cv` route on port 5002. It is structured as such:
 
 ```JSON
 {
@@ -146,9 +166,7 @@ The input is a JSON object with this structure:
 }
 ```
 
-The `"b64"` key of each object in `"instances"` contains a base-64 encoded JPG image, at a size of 1520 by 870 pixels (width by height), with 3-channel (RGB) 8-bit color depth. The image is a scene in which to perform object detection and classification.
-
-The length of the `"instances"` array is indeterminate.
+The `b64` key of each object in the `instances` list contains the base64-encoded bytes of the input image in JPEG format. The length of the `instances` list is variable.
 
 ### Output
 
@@ -169,11 +187,11 @@ Your route handler function must return a `dict` with this structure:
 }
 ```
 
-Where `x`, `y`, `w`, `h`, and `category_id` are of type `int`, representing the coordinates, dimensions, and predicted category of each detected object.
+where `x`, `y`, `w`, `h`, and `category_id` are as defined above.
 
-Your model is expected to output predictions for every object (of which there may be zero, one, or multiple) in each image scene. If your model detects no objects in a scene, your handler should output an empty list for the corresponding prediction.
+If your model detects no objects in a scene, your handler should output an empty list for that scene.
 
-The order of predictions in `"predictions"` must match the order in the `"instances"` object in the input JSON. There must be one prediction for every input.
+The order of predictions must match the order of images in the `instances` key of the input. The length of `predictions` must equal that of `instances`.
 
 </details>
 
@@ -205,7 +223,7 @@ $$\mathrm{score} = 1 - \mathrm{CER}$$
 
 <details>
 
-<summary>Interface formats</summary>
+<summary>Input and output formats</summary>
 
 ### Input
 
@@ -363,7 +381,7 @@ talk abt the evaluation method for quali
 
 <details>
 
-<summary>Interface formats</summary>
+<summary>Input and output formats</summary>
 
 ### Input
 
