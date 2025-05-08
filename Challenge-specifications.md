@@ -4,35 +4,36 @@
 
 <summary><b>Contents</b></summary>
 
-- [Overview](#overview)
-- [ASR](#asr)
-  - [Track variations](#track-variations)
-  - [Scoring](#scoring)
-  - [Input](#input)
-  - [Output](#output)
-- [CV](#cv)
-  - [Target list](#target-list)
-  - [Track variations](#track-variations-1)
-  - [Scoring](#scoring-1)
-  - [Input](#input-1)
-  - [Output](#output-1)
-- [OCR](#ocr)
-  - [Document layouts](#document-layouts)
-  - [Training data](#training-data)
-  - [Track variations](#track-variations-2)
-  - [Scoring](#scoring-2)
-  - [Input](#input-2)
-  - [Output](#output-2)
-- [RL](#rl)
-  - [Gameplay overview](#gameplay-overview)
-  - [Observation space](#observation-space)
-  - [Action space](#action-space)
-  - [Rewards](#rewards)
-  - [Notes](#notes)
-  - [Track variations](#track-variations-3)
-  - [Scoring](#scoring-3)
-  - [Input](#input-3)
-  - [Output](#output-3)
+- [Detailed challenge specifications](#detailed-challenge-specifications)
+  - [Overview](#overview)
+  - [ASR](#asr)
+    - [Track variations](#track-variations)
+    - [Scoring](#scoring)
+    - [Input](#input)
+    - [Output](#output)
+  - [CV](#cv)
+    - [Target list](#target-list)
+    - [Track variations](#track-variations-1)
+    - [Scoring](#scoring-1)
+    - [Input](#input-1)
+    - [Output](#output-1)
+  - [OCR](#ocr)
+    - [Document layouts](#document-layouts)
+    - [Training data](#training-data)
+    - [Track variations](#track-variations-2)
+    - [Scoring](#scoring-2)
+    - [Input](#input-2)
+    - [Output](#output-2)
+  - [RL](#rl)
+    - [Gameplay overview](#gameplay-overview)
+    - [Observation space](#observation-space)
+    - [Action space](#action-space)
+    - [Rewards](#rewards)
+    - [Notes](#notes)
+    - [Track variations](#track-variations-3)
+    - [Scoring](#scoring-3)
+    - [Input](#input-3)
+    - [Output](#output-3)
 
 </details>
 
@@ -42,7 +43,7 @@ Your TIL-AI 2025 mission consists of four challenges across distinct fields of s
 
 This document provides the technical specifications for the four challenges. Its focus is on rigorously defining the design and requirements, not to provide a first-time guide for the TIL-AI mission for the uninitiated. For a non-technical introduction, take a look at the [Challenge Announcement]() TK LINK slides from the Opening Ceremony.
 
-A copy of the Input and output formats is provided in the `README.md` file in each model's directory in the [`til-ai/til-25`](https://github.com/til-ai/til-25) template repository. These copies are provided for your convenience; if there is a conflict in meaning between the copy in `README.md` and the specifications in this document, this document shall take precedence.
+A copy of the input and output formats is provided in the `README.md` file in each model's directory in the [`til-ai/til-25`](https://github.com/til-ai/til-25) template repository. These copies are provided for your convenience; if there is a conflict in meaning between the copy in `README.md` and the specifications in this document, this document shall take precedence.
 
 ## ASR
 

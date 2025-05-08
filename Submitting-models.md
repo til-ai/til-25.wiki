@@ -39,15 +39,17 @@ The one exception is if you prefer to train your models on your local machine, i
 * `docker push` to push your image.
 * `gcloud ai models upload` to upload your model to Google AI Platform for evaluation.
 
-Your team's Google Artifact Registry repo URI follows the naming scheme `asia-southeast1-docker.pkg.dev/dsta-angelhack/repository-TEAM_ID`. This is what you'll tag your Docker image with, along with the image ref (`name:tag`).
+You need to tag your Docker image with your team's Google Artifact Registry repository URI (as well as the image ref `name:tag`). For legacy reasons, the repository URI follows different formats depending on your team ID:
+* If your team ID begins with a numeral, your repo URI is `asia-southeast1-docker.pkg.dev/til-ai-2025/repo-til-25-TEAM_ID`;
+* Otherwise, your repo URI is `asia-southeast1-docker.pkg.dev/til-ai-2025/TEAM_ID-repo-til-25`.
 
 Here are the flags you need to pass to `gcloud ai models upload`:
 * `--region`: `asia-southeast1`
 * `--display-name`: The name of your image.
 * `--container-image-uri`: The full URI of your container image on Artifact Registry, including the image ref.
 * `--container-health-route`: `/health`
-* `--container-predict-route`: The prediction endpoint route in your model server. This is different for each model; check the [Challenge specifications](Challenge-specifications) for the interface format.
-* `--container-ports`: The port on which your server is listening. This is different for each model; check the [Challenge specifications](Challenge-specifications) for the interface format.
+* `--container-predict-route`: The prediction endpoint route in your model server. This is different for each model; check the [Challenge specifications](Challenge-specifications) for the input and output format.
+* `--container-ports`: The port on which your server is listening. This is different for each model; check the [Challenge specifications](Challenge-specifications) for the input and output format.
 * `--version-aliases`: `default`
 
 If you're submitting locally, you need to authenticate your local `gcloud` client as your team's service account, using `gcloud auth activate-service-account`. You'll also have to authenticate Docker to your team's Artifact Registry repository by following [these instructions](https://cloud.google.com/artifact-registry/docs/docker/authentication). Your team's service account email address follows the naming scheme `svc-{team_id}@til-ai-2025.iam.gserviceaccount.com`.
