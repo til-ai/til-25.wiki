@@ -1,15 +1,15 @@
 Known issues and how to work around them.
 
 **Contents**
-- [Development environment](#development-environment)
-  - [Loading JupyterLab](#loading-jupyterlab)
+- [Vertex AI Workbench](#vertex-ai-workbench)
+  - [Unresponsive JupyterLab instance](#unresponsive-jupyterlab-instance)
   - [NVIDIA driver not recognized](#nvidia-driver-not-recognized)
 - [Dependencies](#dependencies)
-  - [`transformers`](#transformers)
+  - [`transformers` incompatibility with `torch_xla`](#transformers-incompatibility-with-torch_xla)
 
-## Development environment
+## Vertex AI Workbench
 
-### Loading JupyterLab
+### Unresponsive JupyterLab instance
 
 Sometimes, the JupyterLab environment can fail or become unresponsive. Forcing a hard browser refresh (`Ctrl-Shift-R` on Windows or `Cmd-Shift-R` on Mac) on your browser page usually solves this.
 
@@ -48,6 +48,6 @@ See also:
 
 ## Dependencies
 
-### `transformers`
+### `transformers` incompatibility with `torch_xla`
 
 Versions of the Hugging Face `transformers` library `>4.37.0` may not work due to incompatibility with the `torch_xla` library on GCP instances. Unless you have a specific need otherwise, we recommend `transformers==4.37.0`, if you intend on using it.
