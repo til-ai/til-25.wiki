@@ -78,8 +78,7 @@ In short, the less time your model takes to generate its predictions, the better
 
 ## ASR
 
-Your automatic speech recognition challenge is to transcribe a noisy recording of speech.
-Given an audio file, your model is expected to produce a text transcript of what was spoken.
+Your automatic speech recognition challenge is to transcribe a noisy recording of speech. Given an audio file, your model is expected to produce a text transcript of what was spoken.
 
 All speech will be in English, but the speaker may speak with a variety of accents. In each audio file, there is only one speaker.
 
@@ -413,9 +412,7 @@ For the automated evaluation, the score returned will be a sum of all rewards at
 
 ### Input
 
-The input is sent via a POST request to the `/rl` route on port `5004`.
-
-The input is a JSON object with this structure:
+The input is sent via a POST request to the `/rl` route on port `5004`. It is a JSON object structured as such:
 
 ```JSON
 {
@@ -435,7 +432,7 @@ The input is a JSON object with this structure:
 
 The observation is a representation of the inputs the agent senses in its environment. See the [observation space specifications](#observation-space) to learn how to interpret the observation.
 
-The length of the `"instances"` array is 1.
+The length of the `instances` array is 1.
 
 During evaluation for Qualifiers, a GET request will be sent to the `/reset` route to signal that a round has ended, all agents are being reset to their starting positions (possibly with new roles), and any persistent state information your code may have stored must be cleared.
 
