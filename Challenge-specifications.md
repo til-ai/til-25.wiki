@@ -5,6 +5,7 @@ This section gives detailed specifications of each of the four challenges.
 <summary><b>Contents</b></summary>
 
 - [Overview](#overview)
+  - [Score breakdown](#score-breakdown)
 - [ASR](#asr)
   - [Track variations](#track-variations)
   - [Scoring](#scoring)
@@ -37,8 +38,6 @@ This section gives detailed specifications of each of the four challenges.
 
 </details>
 
-**TODO: add stuff about speed score**
-
 ## Overview
 
 Your TIL-AI 2025 mission consists of four challenges across distinct fields of study in artificial intelligence: **automatic speech recognition (ASR)**, **computer vision (CV)**, **optical character recognition (OCR)**, and **reinforcement learning (RL)**.
@@ -46,6 +45,32 @@ Your TIL-AI 2025 mission consists of four challenges across distinct fields of s
 This document provides the technical specifications for the four challenges. It aims to rigorously define the design and requirements, not to be a first-time guide to the TIL-AI mission for the uninitiated. For a non-technical introduction, take a look at the [Opening Ceremony slides](https://docs.google.com/presentation/d/1b7ZibDFPb6KShap_jHHVTkh5Bq1b70ZvaQlrE5XiC7k/).
 
 A copy of the input and output formats is provided in the `README.md` file in each model's directory in the [`til-ai/til-25`](https://github.com/til-ai/til-25) template repository. These copies are provided for your convenience; though if there is a conflict in meaning between the copy in `README.md` and the specifications in this document, this document shall take precedence.
+
+### Score breakdown
+Overall scoring is broken down between the four challenges as follows:
+- 20% ASR
+- 20% CV
+- 20% OCR
+- 40% RL
+
+Each challenge's scoring breaks down even further, with 75% of the score coming from accuracy/reward, and the other 25% of the score coming from model speed, making total scoring:
+- 15% ASR Accuracy
+- 5% ASR Speed
+- 15% CV Accuracy
+- 5% ASR Speed
+- 15% OCR Accuracy
+- 5% OCR Speed
+- 40% RL Accuracy
+- 10% RL Speed
+
+Scores for model speed are calculated by taking the time taken by your model $t_{\text{taken}}$ and the defined maximum $t_{\max}$ (e.g. 30min for Qualifiers), and feeding them through this formula.
+
+```math
+1-\frac{\min(t_{\text{taken}},t_{\max})}{t_{\max}}
+```
+
+In short, if your model takes longer than $t_{\max}$ to complete, your score for speed will be 0. The less time your model takes to generate its predictions, the better your resulting score, with linearly better scores based on your model’s inference speed, with a perfect score requiring instantaneous results. 
+
 
 ## ASR
 
@@ -329,7 +354,7 @@ The RL environment uses a discrete observation space. Observations are provided 
 #### Viewcone
 The observation for each tile is represented as an 8-bit unsigned integer.
 
-<!-- This section needs attention. It's not currently clear how the three values come together. Some examples might be good. -->
+<!-- TODO This section needs attention. It's not currently clear how the three values come together. Some examples might be good. -->
 
 can see 2 tile in each direction except forward, where they can see 3 tiles ahead. Each tile is essentially a `uint8` binary flag, where the last 2 bits denote tile information, while the other 6 bits have tile occupancy and wall information.
 
@@ -411,8 +436,6 @@ talk abt the evaluation method for quali
 The input is sent via a POST request to the `/rl` route on port `5004`.
 
 The input is a JSON object with this structure:
-
-<!-- TODO: update this and delete this comment. -->
 
 ```JSON
 {
