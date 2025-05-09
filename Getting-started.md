@@ -9,6 +9,7 @@ Welcome, Guardian! This is your first-time setup guide to get you up and running
   - [Shutting down your instance](#shutting-down-your-instance)
 - [Clone the template repo](#clone-the-template-repo)
   - [Generating a GitHub personal access token](#generating-a-github-personal-access-token)
+  - [Cloning your repo](#cloning-your-repo)
 - [Set up your development environment](#set-up-your-development-environment)
   - [About Python virtual environments](#about-python-virtual-environments)
 - [For power users](#for-power-users)
@@ -148,11 +149,9 @@ Start by creating your own copy of this repo from the template. Head to [the hom
 > [!NOTE]
 > It's not strictly necessary to create your own copy of this template repo. If you know what you're doing, you can simply clone this repo into your Vertex AI Workbench, and work locally without pushing your commits to a remote, or even without source control at all. However, we don't recommend this, in case you accidentally brick your workbench and it needs to be reset.
 
-<details>
-
-<summary>To clone your private repo into your workbench, you'll need to authenticate to the Git client in your Vertex AI Workbench using a GitHub Personal Access Token (PAT). Expand this section to see how.</summary>
-
 ### Generating a GitHub personal access token
+
+To clone your private repo into your workbench, you'll need to authenticate to the Git client in your Vertex AI Workbench using a GitHub Personal Access Token (PAT).
 
 These steps need to be done by the person who owns your repo.
 
@@ -173,12 +172,10 @@ Once you have your token, you can use it to authenticate the Git client in your 
 
 [Read more about GitHub Personal Access Tokens.](https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/managing-your-personal-access-tokens)
 
----
-
-</details>
-
 > [!CAUTION]
 > Treat your token like a password. Anyone who has a copy of your token can use its permissions. You can revoke a token at any time if it's compromised.
+
+### Cloning your repo
 
 Now that you're able to authenticate your Git client, we can clone your copy of the template repo and set it up. Open a terminal in your Vertex AI Workbench, and run this.
 
