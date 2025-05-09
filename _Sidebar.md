@@ -7,10 +7,8 @@
 * [RL with `til_environment`](RL-with-til_environment)
 
 **Troubleshooting**
-* [Common mistakes](Common-mistakes)
 * [Known issues](Known-issues)
 
 **Diving deeper**
 * [Pro tips](Pro-tips)
 * [Infrastructure](Infrastructure)
-* [Discussion](Discussion)

@@ -10,8 +10,6 @@ Welcome to the **Wiki**. Here you’ll find tutorials, specifications, and resou
 
 If you're just getting started, your first step is [Getting started](Getting-started), where we show you how to set up your environment.
 
-### Contents
-
 **Basics**
 * [Getting started](Getting-started)
 * [Building Docker images](Building-Docker-images)
@@ -21,13 +19,11 @@ If you're just getting started, your first step is [Getting started](Getting-sta
 * [RL with `til_environment`](RL-with-til_environment)
 
 **Troubleshooting**
-* [Common problems](Common-problems)
 * [Known issues](Known-issues)
 
 **Diving deeper**
 * [Pro tips](Pro-tips)
 * [Infrastructure](Infrastructure)
-* [Blog](Blog)
 
 ## Links
 
