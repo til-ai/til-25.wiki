@@ -95,14 +95,46 @@ class CustomWrapper(BaseWrapper[AgentID, ObsType, ActionType]):
         return space
 ```
 
-Wrap the environment using `env = CustomWrapper(env)`.
+Wrap the environment using `env = CustomWrapper(env)`. The `gridworld.env()` wrapper has an argument provided to pass in a list of any custom environment wrappers you want: `gridworld.env(env_wrappers=[CustomWrapper])`.
+
+For a collection of other PettingZoo environment wrappers, see [PettingZoo's own Wrappers](https://pettingzoo.farama.org/api/wrappers/pz_wrappers/), as well as those as part of the [SuperSuit](https://github.com/Farama-Foundation/SuperSuit) package.
 
 ### Reward shaping
 
-For simple reward shaping, update `env.rewards_dict`.
+For simple reward shaping, create a new `rewards_dict` to pass in as a parameter to `gridworld.env(rewards_dict=YOUR_REWARDS_DICT)`.
 
-For complex reward shaping, write a wrapper or write your own class/function to provide additional rewards based on behaviours/actions/state.
+For complex reward shaping, you may have to write a wrapper or write your own class/function to provide additional rewards based on behaviours/actions/state.
 
 ### Observation shaping and persistence
 
-Either write a wrapper and put your logic in there, or write your own class/function to properly format the provided environment. Remember to replicate your observation shaping/persistence logic in `rl/src/rl_manager.py` before building your container.
+Either write a wrapper and put your logic in there, or write your own class/function to properly format the provided environment. Then when deploying your agent in a Docker container for submission, remember to replicate your observation shaping/persistence logic in `rl/src/rl_manager.py`.
+
+
+For example, after your CustomWrapper logic, you likely would want to flatten the agent observation to a 1D array for ease of training RL agents. You can thus pass both your `CustomWrapper` as well as the provided `FlattenDictWrapper` to env while training:
+
+```python
+from til_environment.flatten_dict import FlattenDictWrapper
+from til_environment import gridworld
+
+class CustomWrapper(BaseWrapper[AgentID, ObsType, ActionType]):
+    ...
+
+env = gridworld.env(env_wrappers=[CustomWrapper, FlattenDictWrapper])
+```
+
+Then, in your `rl_manager.py`, you would have something like this to replicate the `FlattenDictWrapper` logic:
+
+```python
+from gymnasium.spaces import flatten
+
+class RLManager:
+    def __init__(self):
+        self.space = ...
+        self.model = ...
+    
+    def rl(self, observation: dict[str, int | list[int]]) -> int:
+        ...
+
+        obs = flatten(self.space, observation)
+        return self.model.predict(obs)
+```
