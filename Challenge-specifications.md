@@ -1,51 +1,49 @@
-# Detailed challenge specifications
+This section gives detailed specifications of each of the four challenges.
 
 <details>
 
 <summary><b>Contents</b></summary>
 
-- [Detailed challenge specifications](#detailed-challenge-specifications)
-- [TODO: add stuff about speed score](#todo-add-stuff-about-speed-score)
-  - [Overview](#overview)
-  - [ASR](#asr)
-    - [Track variations](#track-variations)
-    - [Scoring](#scoring)
-    - [Input](#input)
-    - [Output](#output)
-  - [CV](#cv)
-    - [Target list](#target-list)
-    - [Track variations](#track-variations-1)
-    - [Scoring](#scoring-1)
-    - [Input](#input-1)
-    - [Output](#output-1)
-  - [OCR](#ocr)
-    - [Document layouts](#document-layouts)
-    - [Training data](#training-data)
-    - [Track variations](#track-variations-2)
-    - [Scoring](#scoring-2)
-    - [Input](#input-2)
-    - [Output](#output-2)
-  - [RL](#rl)
-    - [Gameplay overview](#gameplay-overview)
-    - [Observation space](#observation-space)
-      - [Viewcone](#viewcone)
-    - [Action space](#action-space)
-    - [Rewards](#rewards)
-    - [Notes](#notes)
-    - [Track variations](#track-variations-3)
-    - [Scoring](#scoring-3)
-    - [Input](#input-3)
-    - [Output](#output-3)
+- [Overview](#overview)
+- [ASR](#asr)
+  - [Track variations](#track-variations)
+  - [Scoring](#scoring)
+  - [Input](#input)
+  - [Output](#output)
+- [CV](#cv)
+  - [Target list](#target-list)
+  - [Track variations](#track-variations-1)
+  - [Scoring](#scoring-1)
+  - [Input](#input-1)
+  - [Output](#output-1)
+- [OCR](#ocr)
+  - [Document layouts](#document-layouts)
+  - [Training data](#training-data)
+  - [Track variations](#track-variations-2)
+  - [Scoring](#scoring-2)
+  - [Input](#input-2)
+  - [Output](#output-2)
+- [RL](#rl)
+  - [Gameplay overview](#gameplay-overview)
+  - [Observation space](#observation-space)
+    - [Viewcone](#viewcone)
+  - [Action space](#action-space)
+  - [Rewards](#rewards)
+  - [Notes](#notes)
+  - [Track variations](#track-variations-3)
+  - [Scoring](#scoring-3)
+  - [Input](#input-3)
+  - [Output](#output-3)
 
 </details>
 
-# TODO: add stuff about speed score
+**TODO: add stuff about speed score**
 
 ## Overview
 
 Your TIL-AI 2025 mission consists of four challenges across distinct fields of study in artificial intelligence: **automatic speech recognition (ASR)**, **computer vision (CV)**, **optical character recognition (OCR)**, and **reinforcement learning (RL)**.
 
-This document provides the technical specifications for the four challenges. It aims to rigorously define the design and requirements, not to be a first-time guide to the TIL-AI mission for the uninitiated. For a non-technical introduction, take a look at the [Challenge Announcement]() TK LINK slides from the Opening Ceremony.
+This document provides the technical specifications for the four challenges. It aims to rigorously define the design and requirements, not to be a first-time guide to the TIL-AI mission for the uninitiated. For a non-technical introduction, take a look at the [Opening Ceremony slides](https://docs.google.com/presentation/d/1b7ZibDFPb6KShap_jHHVTkh5Bq1b70ZvaQlrE5XiC7k/).
 
 A copy of the input and output formats is provided in the `README.md` file in each model's directory in the [`til-ai/til-25`](https://github.com/til-ai/til-25) template repository. These copies are provided for your convenience; though if there is a conflict in meaning between the copy in `README.md` and the specifications in this document, this document shall take precedence.
 
