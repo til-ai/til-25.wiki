@@ -2,7 +2,11 @@ Welcome, Guardian! This is your first-time setup guide to get you up and running
 
 **Contents**
 - [Prerequisites](#prerequisites)
-- [Open your Vertex AI Workbench](#open-your-vertex-ai-workbench)
+- [Get to know your Vertex AI Workbench](#get-to-know-your-vertex-ai-workbench)
+  - [Open your Workbench instance](#open-your-workbench-instance)
+  - [Your JupyterLab interface](#your-jupyterlab-interface)
+  - [Creating your first files](#creating-your-first-files)
+  - [Shutting down your instance](#shutting-down-your-instance)
 - [Clone the template repo](#clone-the-template-repo)
   - [Generating a GitHub personal access token](#generating-a-github-personal-access-token)
 - [Set up your development environment](#set-up-your-development-environment)
@@ -18,15 +22,109 @@ You should know and memorize your **Team ID**. Your Team ID is a unique string t
 
 We strongly recommend that you have a [GitHub account](https://github.com), which will allow you to create your own copy of this repository.
 
-## Open your Vertex AI Workbench
+## Get to know your Vertex AI Workbench
 
-Head over to the [instance list](https://console.cloud.google.com/vertex-ai/workbench/instances?project=til-ai-2025) on Google Cloud Platform Vertex AI. Make sure you're logged into the correct Google account.
+[Vertex AI](https://cloud.google.com/vertex-ai?hl=en) is an AI development platform provided by [Google Cloud](https://cloud.google.com/?hl=en). One of its features is the [Vertex AI Workbench](https://cloud.google.com/vertex-ai/docs/workbench/introduction), which gives you access to a powerful cloud computer &mdash; complete with a file system, terminal, and useful tools like Python, Jupyter Notebooks, and Git &mdash; where you can run code and train machine learning models.
 
-Find the instance for your team (you can use the filter to search by your team ID). Click **Open JupyterLab** next to your instance name (*not* the instance name itself, which opens configs you don't have access to).
+Vertex AI is the primary platform on which you'll develop, train, and test your models. We'll run you through how to access and use your Workbench in this section, and then show you how to start developing and training.
 
-Your JupyterLab environment should open after your instance starts up, which may take a few minutes.
+If you're already familiar with Vertex AI, you can [skip ahead](#clone-the-template-repo).
 
-The icon to the left of your instance name indicates its status. A green tick means it's started and running, and a grey square means it's stopped. We recommend you manually stop your instance when no one in your team is using it; learn more at [Pro tips](Pro-tips#using-vertex-ai).
+### Open your Workbench instance
+
+Make sure you're logged in to the correct Google account. This is the account using which you completed the Onboarding Form.
+
+Open the [Vertex AI Workbench for TIL-AI 2025](https://console.cloud.google.com/vertex-ai/workbench/instances&project=til-ai-2025). You'll see a list of instances, each labelled `instance-TEAM_ID`. To find your instance, filter by the instance name. You'll need to know your [Team ID](#prerequisites).
+
+<!-- filter-vertex-instances -->
+
+> [!TIP]
+> After you've typed the filter, take a look at the webpage URL in your browser's address bar. You'll see it now ends with `&pageState=(%22WorkbenchInstances%22: ...`. If you bookmark this entire link, the next time you open it, the filter will already be applied.
+
+Next, you need to start your instance. Your instance is a computer that lives in the cloud; just like a normal computer, you need to boot it up. Select the checkbox for your instance, then click **Start**. This might take a few minutes.
+
+<!-- start-instance -->
+
+The icon to the left of your instance name is its status. A gray circle with a square inside means your instance is stopped (shut down). A loading indicator means it's currently starting up. A green checkmark means it's started and running.
+
+Once your instance has started, click **Open JupyterLab** to access your team's Vertex AI Workbench.
+
+> [!NOTE]
+> The correct button to click is **Open JupyterLab**, not the name of your instance. The latter button links to the configuration page for your instance, which you don't have access to.
+
+> [!TIP]
+> You can also bookmark the direct link to your instance. However, keep in mind that you'll only be able to open it when it's running.
+
+### Your JupyterLab interface
+
+You'll now see something like this. This interface is called JupyterLab.
+
+<!-- workbench-start-page -->
+
+Let's run through the main components.
+
+1. This is the toolbar. You can select a tab in the toolbar to open them. The tools are, in order: **File Browser, BigQuery, Running Terminals and Kernels, Git, Table of Contents, and Notebook Executor**.
+   1. These icons belong to the File Browser. They provide tools to manipulate the file system. You'll mostly use the first four: **Create Launcher, New Folder, Upload Files, and Refresh**.
+   2. This is the file list. Use it to open files and folders, and navigate your directory.
+2. This is the Main Work Area. When you open new files and terminals, they appear here.
+   * It currently shows the **Launcher**. You'll use this to create new notebooks, terminals, Python files, and other files. You can always access the Launcher by clicking the **Create Launcher** button in *1ii*.
+
+Besides the File Browser, there are other useful tools in the Left Sidebar. These are the most useful:
+
+* **Running Terminals and Kernels** shows the terminals and Jupyter notebooks that are currently running.
+* **Git** is a version control tool, which you can use to track your code's history. JupyterLab provides a GUI for Git.
+
+> [!TIP]
+> You can rearrange windows however you like in the Main Work Area. You can have code side-by-side, or your code above and the terminal for running it below.
+
+Take a look at the [JupyterLab interface docs](https://jupyterlab.readthedocs.io/en/latest/user/interface.html) for a deeper dive. Explore all the menus and dropdowns to get yourself familiar with it.
+
+### Creating your first files
+
+If the **Launcher** isn't already open, click the **File Browser** in the Left Sidebar, then the **Create Launcher** button (the blue + sign).
+
+Let's start with something familiar. To create a Jupyter Notebook, click the **Python 3 (ipykernel)** button under **Notebook**.
+
+<!-- notebook-hello-world -->
+
+If you're familiar with Jupyter Notebooks, you'll be right at home. You can write Python and documentation, and run your code right from your notebook. For the uninitiated, Jupyter Notebooks let you run Python code in small chunks (called "cells"), and handle some of the tedious work of manually running pure `.py` files, which makes it convenient to test with. [Learn more about Jupyter Notebooks.](https://realpython.com/jupyter-notebook-introduction/)
+
+Next, let's create our first terminal. This is similar to Command Prompt on Windows and Terminal on macOS; it lets you run commands through a command line. In the **Launcher**, click the **Terminal** button, under **Other**.
+
+<!-- terminal-hello-world -->
+
+The terminal uses Bash, the standard shell scripting language. You don't need in-depth knowledge of it, but you'll need how to run simple commands using the terminal. In this Wiki (and many other docs), if you see an instruction that says "Run this:", and then some code that looks like `app command --options`, it means to run it in the Terminal. [Learn more about shell scripting.](https://www.freecodecamp.org/news/shell-scripting-crash-course-how-to-write-bash-scripts-in-linux/)
+
+You can also run Bash commands inside Jupyter Notebooks. Just create a new cell, and type `!` before your Bash command. That line will be run as a shell script, not Python.
+
+<!-- notebook-shell-script -->
+
+Finally, let's take a look at how to create and run Python `.py` files. Head back into the launcher, and create a **Python File** and a **Terminal** (both of which are under **Other**). Then, save your Python file, and run it from the terminal using the command `python your_filename.py`
+
+<!-- running-python -->
+
+> [!TIP]
+> Re-typing the command to run your Python file every time can get tedious. Luckily, you can press the up arrow key on your keyboard to quickly recall the previous command.
+
+After you open many terminals, consoles, and files, they can get a bit tricky to manage. If a terminal is unresponsive, you'll want to be able to force it to close. To do this, open the Left Sidebar, and click the **Running Terminals and Kernels** tab. You can then see a list of open tabs, kernels, and terminals, which you can shut down individual or all at once. Think of it like Task Manager on Windows or Force Quit on macOS.
+
+<!-- shut-down-terminals -->
+
+There are many other files you can create through launcher. You can create any text-based file (such as `.json`, `Dockerfile`, etc.) by creating a standard `.txt` file through the Launcher, and renaming the file with the correct extension. You can also upload any file you like from your computer.
+
+> [!IMPORTANT]
+> Your Vertex AI Workbench is shared within your team. If you open your Workbench and create or modify files, start terminals, or run model training, your teammates will see it too. To avoid breaking something by accident, we recommend each member to create their own terminal, and to avoid having two people working on the same file simultaneously.
+
+### Shutting down your instance
+
+To reduce compute costs and minimize the risk of losing data in your instance, you should shut it down when no one in your team is using it. This is the equivalent of turning off your laptop.
+
+First, make sure no one else in your team is using your team's instance, and that no one has left it running to train models. Because your entire team shares an instance, when you shut it down, it's shut down for everyone in your team.
+
+Then, head back to the [Vertex AI Workbench instance list](https://console.cloud.google.com/vertex-ai/workbench/instances&project=til-ai-2025), find your instance, select the checkbox next to it, and press **Stop**.
+
+> [!NOTE]
+> Your instance is automatically shut down after a while of inactivity. Inactivity means no one is using the web interface, and no code is being run in kernels or terminals. If you have some long-running process (like training a model), the instance won't shut down automatically (but you should still save periodic checkpoints in case something else goes wrong).
 
 ## Clone the template repo
 
