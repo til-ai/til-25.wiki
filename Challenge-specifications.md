@@ -243,7 +243,7 @@ Provided with each image are word-, line-, and paragraph-level bounding boxes wh
 
 ### Track variations
 
-The input documents for the Advanced track will be more visually degraded than those for the Novice track.
+The input documents for the Advanced track will be more visually degraded than those for the Novice track, and feature a greater diversity of layouts.
 
 ### Scoring
 
@@ -346,9 +346,7 @@ The RL environment uses a discrete observation space. Observations are provided 
 #### Viewcone
 The observation for each tile is represented as an 8-bit unsigned integer.
 
-<!-- TODO This section needs attention. It's not currently clear how the three values come together. Some examples might be good. -->
-
-Agents can see 3 tiles ahead in the forward direction and 2 tiles ahead in other directions. Each tile is an 8-bit set of binary flags, where the 2 least significant bits denote tile information, while the other 6 bits denote tile occupancy and wall information.
+Agents can see 3 tiles ahead in the forward direction and 2 tiles ahead in other directions. Agents can also hear the presence of other agents so long as the other agents are within the viewcone, even if there are no sightlines to the other agents' locations. Each tile within the viewcone is represented as an 8-bit set of binary flags, where the 2 least significant bits denote tile information, while the other 6 bits denote tile occupancy and wall information. 
 
 | Value of last 2 bits (`tile & 0b11`) | Meaning            |
 | ------------------------------------ | ------------------ |
@@ -365,6 +363,8 @@ Agents can see 3 tiles ahead in the forward direction and 2 tiles ahead in other
 | 5                                        | Bottom wall        |
 | 6                                        | Left wall          |
 | 7                                        | Top wall           |
+
+For example, a tile with value `130` would be a tile that contains a top wall (`128`) as well as a Recon point (`2`). A tile with value `123` would be a tile with left (`64`), bottom (`32`), and right (`16`) walls, a Guard (`8`) as well as a Mission (`3`).
 
 ### Action space
 
@@ -399,9 +399,13 @@ The container containing your trained RL agent is likely to be independent of th
 
 ### Track variations
 
+For the Novice track, the map used in the environment will be held fixed.
+
+For the Advanced track, the map used in the environment will vary for each match, requiring participant's agents to be robust and able to adapt to many novel environments.
+
 ### Scoring
 
-TODO: talk abt the evaluation method for quali
+For the automated evaluation, the score returned will be a sum of all rewards attained by the agent during evaluation, divided by the number of rounds, then divided by 100. 
 
 <details>
 
