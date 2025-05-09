@@ -238,7 +238,7 @@ Provided with each image are word-, line-, and paragraph-level bounding boxes wh
 
 ### Track variations
 
-The input documents for the Advanced track will be more visually degraded than those for the Novice track.
+The input documents for the Advanced track will be more visually degraded than those for the Novice track, and feature a greater diversity of layouts.
 
 ### Scoring
 
@@ -394,9 +394,13 @@ The container containing your trained RL agent is likely to be independent of th
 
 ### Track variations
 
+For the Novice track, the map used in the environment will be held fixed.
+
+For the Advanced track, the map used in the environment will vary for each match, requiring participant's agents to be robust and able to adapt to many novel environments.
+
 ### Scoring
 
-talk abt the evaluation method for quali
+For the automated evaluation, the score returned will be a sum of all rewards attained by the agent during evaluation, divided by the number of rounds, then divided by 100. 
 
 <details>
 
