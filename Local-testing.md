@@ -8,7 +8,7 @@ After building a Docker image for your model, you can run it locally to test you
 
 ## Prerequisites
 
-You should already have built your Docker image, following the instructions in [Building models](Building-models).
+You should already have built your Docker image, following the instructions in [Building Docker images](Building-Docker-images).
 
 ## Running your Docker image
 

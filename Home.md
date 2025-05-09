@@ -14,7 +14,7 @@ If you're just getting started, your first step is [Getting started](Getting-sta
 
 **Basics**
 * [Getting started](Getting-started)
-* [Building models](Building-models)
+* [Building Docker images](Building-Docker-images)
 * [Local testing](Local-testing)
 * [Submitting models](Submitting-models)
 * [Challenge specifications](Challenge-specifications)
