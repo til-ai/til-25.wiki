@@ -341,8 +341,6 @@ The RL environment uses a discrete observation space. Observations are provided 
 #### Viewcone
 The observation for each tile is represented as an 8-bit unsigned integer.
 
-<!-- TODO This section needs attention. It's not currently clear how the three values come together. Some examples might be good. -->
-
 Agents can see 3 tiles ahead in the forward direction and 2 tiles ahead in other directions. Agents can also hear the presence of other agents so long as the other agents are within the viewcone, even if there are no sightlines to the other agents' locations. Each tile within the viewcone is represented as an 8-bit set of binary flags, where the 2 least significant bits denote tile information, while the other 6 bits denote tile occupancy and wall information. 
 
 | Value of last 2 bits (`tile & 0b11`) | Meaning            |
