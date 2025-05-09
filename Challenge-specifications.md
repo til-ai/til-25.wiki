@@ -17,7 +17,6 @@ This section gives detailed specifications of each of the four challenges.
   - [Input](#input-1)
   - [Output](#output-1)
 - [OCR](#ocr)
-  - [Document layouts](#document-layouts)
   - [Training data](#training-data)
   - [Track variations](#track-variations-2)
   - [Scoring](#scoring-2)
@@ -206,27 +205,15 @@ The $k$-th element of `predictions` must be the prediction corresponding to the 
 
 Your OCR challenge is to read text in a scanned document. Given an image of a scanned document, your model is expected to produce a transcription of the contents of the document.
 
-fonts
-
-scanned not skewed. rotations?
-
-english, numerals and punctuation present
-
-### Document layouts
-
-text block
-
-normal paragraphs
-
-numbered paragraphs
-
-academic paper
+Input documents may be typeset in a variety of fonts and layouts. They may contain Latin alphabets, numerals and punctuation.
 
 ### Training data
 
 Provided with each image are word-, line-, and paragraph-level bounding boxes which you can use to train your OCR model. This data is provided in [hOCR](https://en.wikipedia.org/wiki/HOCR) format, though you can easily convert it to other formats as necessary.
 
 ### Track variations
+
+The input documents for the Advanced track will be more visually degraded than those for the Novice track.
 
 ### Scoring
 
@@ -292,7 +279,7 @@ Given an observation, your model is expected to produce the next action to take 
 
 ### Gameplay overview
 
-This section provides a technical overview of the TIL-AI 2025 mission gameplay, and assumes you are already familiar with the concept. Otherwise, take a look at the [Challenge Announcement]() TK LINK slides from the Opening Ceremony.
+This section provides a technical overview of the TIL-AI 2025 mission gameplay, and assumes you are already familiar with the concept. Otherwise, take a look at the [Opening Ceremony slides](https://docs.google.com/presentation/d/1b7ZibDFPb6KShap_jHHVTkh5Bq1b70ZvaQlrE5XiC7k/).
 
 Each team's RL agent navigates a maze-like game map in a high-stakes wargame scenario. The map is structured as a grid, to which agents' moves are discretized.
 
@@ -310,20 +297,20 @@ The game ends when the time is up, or when the Scout is captured.
 
 **Reconnaissance Points** are evenly distributed across the map, one per grid cell. The Scout collects Reconnaissance Points by traveling to the cell in which it is located. After a Reconnaissance Point is collected, it never respawns. Nothing happens when a Guard travels to a cell with a Reconnaissance Point.
 
-**Challenges** are sparsely distributed throughout the map. The Scout activates missions by traveling to the cell in which it is located. A challenge is one of the ASR, CV, or OCR tasks. After activating the challenge, the Scout attempts to solve it, and its score is converted to points. Challenges are completed in parallel, so Scouts can continue moving around.
+**Challenges** are sparsely distributed throughout the map. The Scout activates challenges by traveling to the cell in which it is located. A challenge is one of the ASR, CV, or OCR tasks. After activating the challenge, the Scout attempts to solve it, and its score is converted to points. No extra in-game time passes while the challenge is being solved; that is, activating a challenge "stops the world".
 
 > [!NOTE]
 > During Qualifiers, each challenge (ASR, CV, OCR, and RL) is evaluated and scored separately. The RL agent will continue to receive rewards for activating challenges, but no challenge is actually sent to the ASR, CV, or OCR models, and their performance has no effect on the RL score.
 
-The game takes place across discretized time steps. All agents move in step and at the same rate.
+The game takes place over discrete time steps. All agents move in step, and at the same rate.
 
 ### Observation space
 
 The RL environment uses a discrete observation space. Observations are provided to your RL agent as a dictionary with four key/value pairs:
-* `viewcone`: A 7×5 vision area around the agent, which extends 2 tiles in the left, rearward, and right directions, and 4 tiles in the forward direction. See [viewcone](#viewcone).
-* `direction`: direction the agent is currently facing. `0` is right, and increments `1` for each clockwise cardinal direction (i.e. `1`=down,`2`=left,`3`=up)
-* `scout`: `1` if the agent is currently a scout, `0` otherwise.
-* `location`: `x,y` coordinate of the agent within the environment.
+* `viewcone`: A 7×5 area around the agent, which extends 2 tiles in the left, rearward, and right directions, and 4 tiles in the forward direction. See [viewcone](#viewcone).
+* `direction`: direction the agent is currently facing. 0 denotes right, 1 down, 2 left, and 3 up.
+* `scout`: 1 if the agent is currently a scout, 0 if the agent is currently a guard.
+* `location`: $(x, y)$ coordinate of the agent within the environment.
 * `step`: the current step count of the environment.
 
 #### Viewcone
@@ -331,57 +318,41 @@ The observation for each tile is represented as an 8-bit unsigned integer.
 
 <!-- This section needs attention. It's not currently clear how the three values come together. Some examples might be good. -->
 
-can see 2 tile in each direction except forward, where they can see 3 tiles ahead. Each tile is essentially a `uint8` binary flag, where the last 2 bits denote tile information, while the other 6 bits have tile occupancy and wall information.
+Agents can see 3 tiles ahead in the forward direction and 2 tiles ahead in other directions. Each tile is an 8-bit set of binary flags, where the 2 least significant bits denote tile information, while the other 6 bits denote tile occupancy and wall information.
 
-| Value of last 2 bits | Meaning            |
-| -------------------- | ------------------ |
-| 0                    | No vision          |
-| 1                    | Empty tile         |
-| 2                    | Recon (1 point)    |
-| 3                    | Mission (5 points) |
+| Value of last 2 bits (`tile & 0b11`) | Meaning            |
+| ------------------------------------ | ------------------ |
+| 0                                    | No vision          |
+| 1                                    | Empty tile         |
+| 2                                    | Recon (1 point)    |
+| 3                                    | Mission (5 points) |
 
-| Power of 2 | Value | Meaning         |
-| ---------- | ----- | --------------- |
-| 2          | 4     | Scout           |
-| 3          | 8     | Guard           |
-| 4          | 16    | Has right wall  |
-| 5          | 32    | Has bottom wall |
-| 6          | 64    | Has left wall   |
-| 7          | 128   | Has top wall    |
-
-There is also a direction value provided:
-
-| value | meaning |
-| ----- | ------- |
-| 0     | right   |
-| 1     | down    |
-| 2     | left    |
-| 3     | up      |
-
-There is also a 0-1 value representing whether the agent is currently a scout or a guard. This won't change within a round.
-
-| value | meaning |
-| ----- | ------- |
-| 0     | scout   |
-| 1     | guard   |
+| Bit index (least significant bit lowest) | Tile contains a... |
+| ---------------------------------------- | ------------------ |
+| 2                                        | Scout              |
+| 3                                        | Guard              |
+| 4                                        | Right wall         |
+| 5                                        | Bottom wall        |
+| 6                                        | Left wall          |
+| 7                                        | Top wall           |
 
 ### Action space
 
-The RL environment uses a discrete action space. Your agent turn, may only choose from one of the following actions:
+The action space of the RL environment is discrete. During its turn, your agent may choose from one of the following actions:
 
-| Value (int) | Action        |
-| ----------- | ------------- |
-| 0           | Move forward  |
-| 1           | Move backward |
-| 2           | Turn left     |
-| 3           | Turn right    |
-| 4           | Stay          |
+| Value | Action        |
+| ----- | ------------- |
+| 0     | Move forward  |
+| 1     | Move backward |
+| 2     | Turn left     |
+| 3     | Turn right    |
+| 4     | Stay          |
 
 The `forward` and `backward` actions cause the agent to move one grid cell in the direction the agent is currently facing (or in the reverse direction). The `left` and `right` actions cause the agent to rotate 90 degrees to *its* left or right. The `stay` action results in the agent not moving or turning.
 
 ### Rewards
 
-These are the rewards that are used to evaluate RL models during Qualifiers.
+These are the rewards used to evaluate RL models during Qualifiers.
 
 | Outcome                               | Scout Reward | Guard Reward |
 | ------------------------------------- | ------------ | ------------ |
@@ -390,7 +361,7 @@ These are the rewards that are used to evaluate RL models during Qualifiers.
 | Scout is captured by a Guard          | -50          | 50           |
 
 > [!NOTE]
-> *Reward* refers specifically to the value of the [*reward function*](https://spinningup.openai.com/en/latest/spinningup/rl_intro.html#reward-and-return). Although the numbers are similar, this should not be confused with the *score* teams achieve in the Semifinals and Finals, which is calculated from a combination of metrics, including your other models' performance in the challenges your RL agent activates.
+> *Reward* refers specifically to the value of the [reward function](https://spinningup.openai.com/en/latest/spinningup/rl_intro.html#reward-and-return). This should not be confused with the *score* teams achieve in the Semifinals and Finals, which is calculated from a combination of metrics, including your other models' performance in the challenges your RL agent activates.
 
 ### Notes
 
