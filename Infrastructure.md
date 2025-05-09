@@ -36,6 +36,6 @@ For finals, all your containers for each task will be run simultaneously on our 
 > [!NOTE] Why build separate Docker images for each task?
 > In short: without it, dependency management becomes incredibly painful.
 > 
-> Every task is not guaranteed to be compatible with the same version of every framework you need. For instance, your CV model may depend on CUDA 11.3, while your ASR model requires CUDA 12.0. Participants in past years suffered many a headache brought on by such complications, distracting from the central point of TIL-AI as an *artificial intelligence* competition.
+> Your code for every task is not guaranteed to be compatible with the same version of every dependency you need. For instance, your CV model may depend on CUDA 11.3, while your ASR model requires CUDA 12.0. Participants in past years suffered many a headache brought on by such complications, distracting from the central point of TIL-AI as an *artificial intelligence* competition.
 > 
-> Separating each task into its own container allows you, the participant, to use different versions of Python packages, Linux packages, libraries, CUDA, etc. for each task if necessary. This saves you the time and effort of figuring out how to make your models for every task run on the same versions of every dependency&mdash;which, by the way, is sometimes impossible.
+> Separating each task into its own container allows you, the participant, to use different versions of Python packages, Linux packages, libraries, CUDA, etc. for each task if necessary. This saves you the time and effort of figuring out how to make your models for every task run on the same versions of every dependency&mdash;an inconvenient undertaking at best, and an impossible one at worst.
