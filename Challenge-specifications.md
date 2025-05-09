@@ -46,29 +46,34 @@ This document provides the technical specifications for the four challenges. It 
 A copy of the input and output formats is provided in the `README.md` file in each model's directory in the [`til-ai/til-25`](https://github.com/til-ai/til-25) template repository. These copies are provided for your convenience; though if there is a conflict in meaning between the copy in `README.md` and the specifications in this document, this document shall take precedence.
 
 ### Score breakdown
-Overall scoring is broken down between the four challenges as follows:
-- 20% ASR
-- 20% CV
-- 20% OCR
-- 40% RL
 
-Each challenge's scoring breaks down even further, with 75% of the score coming from accuracy/reward, and the other 25% of the score coming from model speed, making total scoring:
-- 15% ASR Accuracy
-- 5% ASR Speed
-- 15% CV Accuracy
-- 5% ASR Speed
-- 15% OCR Accuracy
-- 5% OCR Speed
-- 40% RL Accuracy
-- 10% RL Speed
+Your overall score is calculated by a weighted sum of the scores for each challenge. The weights are as follows:
 
-Scores for model speed are calculated by taking the time taken by your model $t_{\text{taken}}$ and the defined maximum $t_{\max}$ (e.g. 30min for Qualifiers), and feeding them through this formula.
+| Challenge | Weight |
+| --------- | ------ |
+| ASR       | 20%    |
+| CV        | 20%    |
+| OCR       | 20%    |
+| RL        | 40%    |
+
+Each challenge's score is calculated by a weighted sum of accuracy/reward and inference speed score:
+
+| Challenge | Accuracy/reward weight | Speed score weight |
+| --------- | ---------------------- | ------------------ |
+| ASR       | 75%                    | 25%                |
+| CV        | 75%                    | 25%                |
+| OCR       | 75%                    | 25%                |
+| RL        | 80%                    | 20%                |
+
+The speed score is calculated by:
 
 ```math
-1-\frac{\min(t_{\text{taken}},t_{\max})}{t_{\max}}
+1-\frac{\min(t_{\text{elapsed}},t_{\max})}{t_{\max}}
 ```
 
-In short, if your model takes longer than $t_{\max}$ to complete, your score for speed will be 0. The less time your model takes to generate its predictions, the better your resulting score, with linearly better scores based on your model’s inference speed, with a perfect score requiring instantaneous results. 
+where $t_{elapsed}$ is the time taken for your model to complete inference on the whole test set, and $t_{max}$ is the inference duration beyond which your model gets zero speed score. For Qualifiers, $t_{max}$ is 30 minutes.
+
+In short, the less time your model takes to generate its predictions, the better your speed score. A perfect score requires instantaneous inference.
 
 
 ## ASR
@@ -84,7 +89,7 @@ The input audio for the Advanced track will contain more noise than those for th
 
 ### Scoring
 
-Your ASR model is scored based on the accuracy of its transcript. The score is calculated by $1 - WER$, where WER is the word error rate as calculated by [JiWER](https://jitsi.github.io/jiwer/). Before computing the WER between predicted and ground truth transcripts, the following transforms are applied to the predicted transcript:
+The accuracy score of your ASR model is calculated by $1 - WER$, where WER is the word error rate as calculated by [JiWER](https://jitsi.github.io/jiwer/). Before computing the WER between predicted and ground truth transcripts, the following transforms are applied to the predicted transcript:
 
 ```python
 jiwer.Compose([
@@ -242,7 +247,7 @@ The input documents for the Advanced track will be more visually degraded than t
 
 ### Scoring
 
-Your OCR model is scored based on the accuracy of its transcript. The score is calculated by $1 - CER$, where CER is the character error rate as calculated by [JiWER](https://jitsi.github.io/jiwer/). Before computing the CER between predicted and ground truth transcripts, the following transforms are applied to the predicted transcript:
+The accuracy score of your OCR model is calculated by $1 - CER$, where CER is the character error rate as calculated by [JiWER](https://jitsi.github.io/jiwer/). Before computing the CER between predicted and ground truth transcripts, the following transforms are applied to the predicted transcript:
 
 ```python
 jiwer.Compose([
@@ -396,7 +401,7 @@ The container containing your trained RL agent is likely to be independent of th
 
 ### Scoring
 
-talk abt the evaluation method for quali
+TODO: talk abt the evaluation method for quali
 
 <details>
 
