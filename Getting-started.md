@@ -210,20 +210,20 @@ Each virtual environment lives in a subdirectory at the top level of your projec
 First, create a fresh virtual environment. In the example below, `env` is the name of your environment.
 
 ```bash
-python -m venv env
+conda create --name env python==3.12
 ```
 
 You then need to activate your virtual environment, before you run any Python file or install any dependencies. If you don't activate it, installations and runs will continue to be from your system installation. The first part, `env` in this example, should match the name of your environment you created previously. You might need to do this with every new terminal you create.
 
 ```bash
-source env/bin/activate
+conda activate env
 ```
 
 Once this is done, you should see something like `(env)` appear before your username in the terminal: `(env) yourname@yourhost`.
 
 To prevent accidentally installing or running stuff in the wrong environment, make a habit of checking the active environment before using the terminal. Remember that the Vertex AI Workbench is shared within your team, including any changes you make to the same open terminal.
 
-[Learn more about Python virtual environments.](https://realpython.com/python-virtual-environments-a-primer/)
+[Learn more about Python virtual environments.](https://realpython.com/effective-python-environment/)
 
 ---
 
@@ -233,14 +233,17 @@ In your Vertex AI Workbench, create a new terminal, and run this to create a new
 
 ```bash
 # Creates a virtual environment called "env"
-python -m venv env
+conda create --name env python=3.12
 
 # Activates the "env" environment. You might need to do this for every new terminal.
-source env/bin/activate
+conda activate til
 
 # Installs all the dependencies in requirements-dev.txt.
 pip install -r requirements-dev.txt
 ```
+
+> [!IMPORTANT]
+> The [`til-ai/til-25`](https://github.com/til-ai/til-25) template repository requires Python 3.12 or newer, whereas the default version installed in your Vertex AI Workbench is Python 3.10. You might be more familiar with `python -m venv`, but `conda` allows us to easily specify a different Python version for our virtual environment, so we suggest using that instead. After the initial setup, both are broadly similar.
 
 One of the dependencies that's installed by pip from `requirements-dev.text` is the `til_environment` Python package, which you'll need to train and test your RL model. You can import this package in any Python code running in your virtual environment (`import til_environment`). We go over this package in [RL with `til_environment`](RL-with-til_environment).
 
@@ -263,10 +266,11 @@ Even if you prefer to develop locally, we recommend against [submitting your mod
 
 ## Further reading
 
+* Introduction to Jupyter Notebooks: https://realpython.com/jupyter-notebook-introduction/
+* JupyterLab interface docs: https://jupyterlab.readthedocs.io/en/latest/user/interface.html
+* Writing Bash scripts: https://www.freecodecamp.org/news/shell-scripting-crash-course-how-to-write-bash-scripts-in-linux/
 * About Git: https://docs.github.com/en/get-started/using-git/about-git
 * About GitHub repositories: https://docs.github.com/en/repositories/creating-and-managing-repositories/about-repositories
-* Inviting collaborators to private GitHub repositories: https://docs.github.com/en/account-and-profile/setting-up-and-managing-your-personal-account-on-github/managing-access-to-your-personal-repositories/inviting-collaborators-to-a-personal-repository
 * About GitHub personal access tokens: https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/managing-your-personal-access-tokens
 * About Git submodules: https://www.atlassian.com/git/tutorials/git-submodule
 * About Python virtual environments: https://realpython.com/python-virtual-environments-a-primer/
-* Access Google Vertex AI JupyterLab through SSH: https://cloud.google.com/vertex-ai/docs/workbench/instances/ssh-access
