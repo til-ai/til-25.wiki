@@ -2,15 +2,15 @@
 
 This page gives some specifications for the machines on which your models will run.
 
-||Qualifiers|Semifinals and Finals
--|-|-
-**Machine type**|Virtual|Physical
-**CPU**|Intel CPU with 8 logical CPU cores|Intel Core i7-14700KF with 28 logical CPU cores
-**RAM**|30 GB|32 GB
-**GPU**|Nvidia Tesla T4 with 16 GB VRAM|Nvidia RTX 5070 Ti with 16 GB VRAM
-**Disk space**|350 GB, excluding 150 GB boot disk|1 TB
-**Operating system**|Debian 11|Ubuntu 24.04 LTS
-**CUDA version**|11.8|12.8
+|                      | Qualifiers                         | Semifinals and Finals                           |
+| -------------------- | ---------------------------------- | ----------------------------------------------- |
+| **Machine type**     | Virtual                            | Physical                                        |
+| **CPU**              | Intel CPU with 8 logical CPU cores | Intel Core i7-14700KF with 28 logical CPU cores |
+| **RAM**              | 30 GB                              | 32 GB                                           |
+| **GPU**              | Nvidia Tesla T4 with 16 GB VRAM    | Nvidia RTX 5070 Ti with 16 GB VRAM              |
+| **Disk space**       | 350 GB, excluding 150 GB boot disk | 1 TB                                            |
+| **Operating system** | Debian 11                          | Ubuntu 24.04 LTS                                |
+| **CUDA version**     | 12.4                               | 12.8                                            |
 
 > [!TIP]
 > You may be tempted to use the absolute largest possible models for Qualifiers. However, note that for Semifinals and Finals, all your models need to run **simultaneously** on the hardware provided. Take care to ensure that they all fit into the available VRAM of your machine at the same time.  

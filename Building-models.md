@@ -8,6 +8,7 @@ Once your source code is ready for testing and submission, your first step is to
   - [Offlining your image](#offlining-your-image)
   - [Writing your `Dockerfile`](#writing-your-dockerfile)
 - [Build your image](#build-your-image)
+- [For power users](#for-power-users)
 - [Further reading](#further-reading)
 
 ## Prerequisites
@@ -128,7 +129,7 @@ Here are some things you might wish to change:
 
 **Overview**: Now that your build is configured, you're ready to build it.
 
-You're now ready to build your Docker image. First, `cd` into the directory you want to build, such as `asr`, `ocr`, etc. Then, build the image using Docker with an image name and (optionally) an image tag. Your image name should follow the format `TEAM_ID-CHALLENGE`.
+You're now ready to build your Docker image. First, open a new terminal in your Vertex AI Workbench, then `cd` into the directory you want to build, such as `asr`, `ocr`, etc. Then, build the image using Docker with an image name and (optionally) an image tag. Your image name should follow the format `TEAM_ID-CHALLENGE`.
 
 ```bash
 cd CHALLENGE
@@ -151,6 +152,14 @@ my-team-ocr      latest    ac2e140d85b4    1 minute ago    188MB
 
 The next step is to [test your image locally](Local-testing).
 
+## For power users
+
+Building, testing, and submitting your models on Vertex AI is the best option for the vast majority of participants. However, some power users may prefer training and building on their local machine. This section provides additional info for advanced usage.
+
+The TIL-AI evaluator (to which you will need to submit your models for Qualifiers), runs on a 64-bit x86 system. If your local machine uses a different architecture (such as Mac computers with Apple Silicon), you need to pass `--platform linux/amd64` to the `docker build` CLI. You may also consider using `docker buildx`, which allows you to build for multiple platforms in a single command (e.g., one for submission and one for local testing).
+
+If you choose to build your images locally, you need to take extra care while submitting them for evaluation. There's a separate section for power users in [Submitting models](Submitting-models).
+
 ## Further reading
 
 * TIL-AI Curriculum unit on Docker: https://drive.google.com/drive/folders/1C-BP9-9_yfsV0AHtiIz-LM76FHoBTJh9
@@ -158,3 +167,4 @@ The next step is to [test your image locally](Local-testing).
 * `requirements.txt` explained: https://www.freecodecamp.org/news/python-requirementstxt-explained/
 * Dockerfile overview: https://docs.docker.com/build/concepts/dockerfile/
 * Building Docker images: https://docs.docker.com/get-started/docker-concepts/building-images/
+* Docker multi-platform builds: https://docs.docker.com/build/building/multi-platform/

@@ -5,6 +5,7 @@
 <summary><b>Contents</b></summary>
 
 - [Detailed challenge specifications](#detailed-challenge-specifications)
+- [TODO: add stuff about speed score](#todo-add-stuff-about-speed-score)
   - [Overview](#overview)
   - [ASR](#asr)
     - [Track variations](#track-variations)
@@ -27,6 +28,7 @@
   - [RL](#rl)
     - [Gameplay overview](#gameplay-overview)
     - [Observation space](#observation-space)
+      - [Viewcone](#viewcone)
     - [Action space](#action-space)
     - [Rewards](#rewards)
     - [Notes](#notes)
@@ -124,26 +126,26 @@ Your output is expected to contain the following values:
 All bounding box coordinates should be zero-indexed; that is, $(x, y) = (0, 0)$ means the top-left corner of the bounding box is at the top-left corner of the image.
 
 ### Target list
-Category index|Object type
--|-
-0|cargo aircraft
-1|commercial aircraft
-2|drone
-3|fighter jet
-4|fighter plane
-5|helicopter
-6|light aircraft
-7|missile
-8|truck
-9|car
-10|tank
-11|bus
-12|van
-13|cargo ship
-14|yacht
-15|cruise ship
-16|warship
-17|sailboat
+| Category index | Object type         |
+| -------------- | ------------------- |
+| 0              | cargo aircraft      |
+| 1              | commercial aircraft |
+| 2              | drone               |
+| 3              | fighter jet         |
+| 4              | fighter plane       |
+| 5              | helicopter          |
+| 6              | light aircraft      |
+| 7              | missile             |
+| 8              | truck               |
+| 9              | car                 |
+| 10             | tank                |
+| 11             | bus                 |
+| 12             | van                 |
+| 13             | cargo ship          |
+| 14             | yacht               |
+| 15             | cruise ship         |
+| 16             | warship             |
+| 17             | sailboat            |
 
 ### Track variations
 
@@ -214,7 +216,13 @@ english, numerals and punctuation present
 
 ### Document layouts
 
-TODO
+text block
+
+normal paragraphs
+
+numbered paragraphs
+
+academic paper
 
 ### Training data
 
@@ -313,10 +321,14 @@ The game takes place across discretized time steps. All agents move in step and 
 
 ### Observation space
 
-The RL environment uses a discrete observation space. Observations are provided to your RL agent as follows:
+The RL environment uses a discrete observation space. Observations are provided to your RL agent as a dictionary with four key/value pairs:
+* `viewcone`: A 7×5 vision area around the agent, which extends 2 tiles in the left, rearward, and right directions, and 4 tiles in the forward direction. See [viewcone](#viewcone).
+* `direction`: direction the agent is currently facing. `0` is right, and increments `1` for each clockwise cardinal direction (i.e. `1`=down,`2`=left,`3`=up)
+* `scout`: `1` if the agent is currently a scout, `0` otherwise.
+* `location`: `x,y` coordinate of the agent within the environment.
+* `step`: the current step count of the environment.
 
-A 5×7 vision area around the agent, which extends 2 tiles in the left, rearward, and right directions, and 4 tiles in the forward direction.
-
+#### Viewcone
 The observation for each tile is represented as an 8-bit unsigned integer.
 
 <!-- This section needs attention. It's not currently clear how the three values come together. Some examples might be good. -->
@@ -409,8 +421,11 @@ The input is a JSON object with this structure:
   "instances": [
     {
       "observation": {
-        "ryan": 0,
-        "todo": "this"
+        "viewcone": [[0, 0, ..., 0], [0, 0, ..., 0], ... , [0, 0, ..., 0]],
+        "direction": 0,
+        "location": [0, 0],
+        "scout": 0,
+        "step": 0
       }
     }
   ]
