@@ -343,7 +343,7 @@ The observation for each tile is represented as an 8-bit unsigned integer.
 
 <!-- TODO This section needs attention. It's not currently clear how the three values come together. Some examples might be good. -->
 
-Agents can see 3 tiles ahead in the forward direction and 2 tiles ahead in other directions. Each tile is an 8-bit set of binary flags, where the 2 least significant bits denote tile information, while the other 6 bits denote tile occupancy and wall information.
+Agents can see 3 tiles ahead in the forward direction and 2 tiles ahead in other directions. Agents can also hear the presence of other agents so long as the other agents are within the viewcone, even if there are no sightlines to the other agents' locations. Each tile within the viewcone is represented as an 8-bit set of binary flags, where the 2 least significant bits denote tile information, while the other 6 bits denote tile occupancy and wall information. 
 
 | Value of last 2 bits (`tile & 0b11`) | Meaning            |
 | ------------------------------------ | ------------------ |
@@ -360,6 +360,8 @@ Agents can see 3 tiles ahead in the forward direction and 2 tiles ahead in other
 | 5                                        | Bottom wall        |
 | 6                                        | Left wall          |
 | 7                                        | Top wall           |
+
+For example, a tile with value `130` would be a tile that contains a top wall (`128`) as well as a Recon point (`2`). A tile with value `123` would be a tile with left (`64`), bottom (`32`), and right (`16`) walls, a Guard (`8`) as well as a Mission (`3`).
 
 ### Action space
 
