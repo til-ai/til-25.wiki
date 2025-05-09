@@ -12,5 +12,5 @@
 
 **Diving deeper**
 * [Pro tips](Pro-tips)
-* [Architecture](Architecture)
+* [Infrastructure](Infrastructure)
 * [Discussion](Discussion)

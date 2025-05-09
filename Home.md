@@ -26,7 +26,7 @@ If you're just getting started, your first step is [Getting started](Getting-sta
 
 **Diving deeper**
 * [Pro tips](Pro-tips)
-* [Architecture](Architecture)
+* [Infrastructure](Infrastructure)
 * [Blog](Blog)
 
 ## Links
