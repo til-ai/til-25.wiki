@@ -37,27 +37,39 @@
 
 </details>
 
+# TODO: add stuff about speed score
+
 ## Overview
 
-Your TIL-AI 2025 mission consists of four challenges across distinct fields of study in artificial intelligence: automatic speech recognition (ASR), computer vision (CV), optical character recognition (OCR), and reinforcement learning (RL).
+Your TIL-AI 2025 mission consists of four challenges across distinct fields of study in artificial intelligence: **automatic speech recognition (ASR)**, **computer vision (CV)**, **optical character recognition (OCR)**, and **reinforcement learning (RL)**.
 
-This document provides the technical specifications for the four challenges. Its focus is on rigorously defining the design and requirements, not to provide a first-time guide for the TIL-AI mission for the uninitiated. For a non-technical introduction, take a look at the [Challenge Announcement]() TK LINK slides from the Opening Ceremony.
+This document provides the technical specifications for the four challenges. It aims to rigorously define the design and requirements, not to be a first-time guide to the TIL-AI mission for the uninitiated. For a non-technical introduction, take a look at the [Challenge Announcement]() TK LINK slides from the Opening Ceremony.
 
-A copy of the input and output formats is provided in the `README.md` file in each model's directory in the [`til-ai/til-25`](https://github.com/til-ai/til-25) template repository. These copies are provided for your convenience; if there is a conflict in meaning between the copy in `README.md` and the specifications in this document, this document shall take precedence.
+A copy of the input and output formats is provided in the `README.md` file in each model's directory in the [`til-ai/til-25`](https://github.com/til-ai/til-25) template repository. These copies are provided for your convenience; though if there is a conflict in meaning between the copy in `README.md` and the specifications in this document, this document shall take precedence.
 
 ## ASR
 
-Your Automatic Speech Recognition challenge is to transcribe a noisy recording of speech.
-
+Your automatic speech recognition challenge is to transcribe a noisy recording of speech.
 Given an audio file, your model is expected to produce a text transcript of what was spoken.
 
 All speech will be in English, but the speaker may speak with a variety of accents. In each audio file, there is only one speaker.
 
 ### Track variations
 
+The input audio for the Advanced track will contain more noise than those for the Novice track.
+
 ### Scoring
 
-Your ASR model is scored based on the accuracy of its transcript. The score is calculated by... TODO
+Your ASR model is scored based on the accuracy of its transcript. The score is calculated by $1 - WER$, where WER is the word error rate as calculated by [JiWER](https://jitsi.github.io/jiwer/). Before computing the WER between predicted and ground truth transcripts, the following transforms are applied to the predicted transcript:
+
+```python
+jiwer.Compose([
+    jiwer.ToLowerCase(),
+    jiwer.SubstituteRegexes({"-": " "}),
+    jiwer.RemovePunctuation(),
+    jiwer.ReduceToListOfListOfWords(),
+])
+```
 
 <details>
 
@@ -65,9 +77,7 @@ Your ASR model is scored based on the accuracy of its transcript. The score is c
 
 ### Input
 
-The input is sent via a POST request to the `/asr` route on port `5001`.
-
-The input is a JSON object with this structure:
+The input is sent via a POST request to the `/asr` route on port `5001`. It is a JSON document structured as such:
 
 ```JSON
 {
@@ -81,9 +91,7 @@ The input is a JSON object with this structure:
 }
 ```
 
-The `"b64"` key of each object in `"instances"` contains a base-64 encoded WAV audio file, single channel, sampled at 16 kHz. The audio is English speech to be transcribed.
-
-The length of the `"instances"` array is indeterminate.
+The `b64` key of each object in the `instances` list contains the base64-encoded bytes of the input audio in WAV format. The length of the `instances` list is variable.
 
 ### Output
 
@@ -92,30 +100,28 @@ Your route handler function must return a `dict` with this structure:
 ```Python
 {
     "predictions": [
-        "Predicted transcript.",
+        "Predicted transcript one.",
+        "Predicted transcript two.",
         ...
     ]
 }
 ```
 
-Each string in `"predictions"` is the ASR transcription for the corresponding audio file.
+where each string in `predictions` is the predicted ASR transcription for the corresponding audio file.
 
-The order of predictions in `"predictions"` must be the same as the order of objects in the `"instances"` object in the input JSON. There must be one prediction for every input.
-
+The $k$-th element of `predictions` must be the prediction corresponding to the $k$-th element of `instances` for all $1 \le k \le n$, where n is the number of input instances. The length of `predictions` must equal that of `instances`.
 </details>
 
 ## CV
 
-Your CV challenge is to detect and classify objects in an image.
-
-Given an image, your model is expected to produce the bounding box and predicted category of every occurrence of an object belonging to a category in the [target list](#target-list). Each scene may contain zero or more targets.
+Your CV challenge is to detect and classify objects in an image. Given an image, your model is expected to produce the bounding box and predicted category of every occurrence of an object belonging to a category in the [target list](#target-list). Each scene may contain zero or more targets.
 
 Your output is expected to contain the following values:
-* $(x, y)$: The coordinates (in pixels) of the top-left corner of the predicted bounding box
-* $(w, h)$: The width and height (in pixels) of the predicted bounding box
+* $(x, y)$: The coordinates in pixels of the top-left corner of the predicted bounding box. $x$ is the horizontal coordinate and $y$ Is the vertical.
+* $(w, h)$: The width and height in pixels of the predicted bounding box
 * `category_id`: The index of the predicted category in the target list
 
-All bounding box coordinates should be zero-indexed; that is, $(x, y) = (0, 0)$ means the top-left corner of the bounding box is at the top-left corner of the image. $x$ is the horizontal coordinate and $y$ is the vertical.
+All bounding box coordinates should be zero-indexed; that is, $(x, y) = (0, 0)$ means the top-left corner of the bounding box is at the top-left corner of the image.
 
 ### Target list
 Category index|Object type
@@ -141,7 +147,7 @@ Category index|Object type
 
 ### Track variations
 
-TODO.
+The input images for the Advanced track will contain more noise than those for the Novice track. The targets in the Advanced track input images will also be smaller in size than those for the Novice track.
 
 ### Scoring
 
@@ -153,7 +159,7 @@ The accuracy score is calculated by mean average precision over IoU thresholds r
 
 ### Input
 
-The input is sent via a POST request to the `/cv` route on port 5002. It is structured as such:
+The input is sent via a POST request to the `/cv` route on port 5002. It is a JSON document structured as such:
 
 ```JSON
 {
@@ -188,19 +194,17 @@ Your route handler function must return a `dict` with this structure:
 }
 ```
 
-where `x`, `y`, `w`, `h`, and `category_id` are as defined above.
+where `x`, `y`, `w`, `h`, and `category_id` are defined as above.
 
 If your model detects no objects in a scene, your handler should output an empty list for that scene.
 
-The order of predictions must match the order of images in the `instances` key of the input. The length of `predictions` must equal that of `instances`.
+The $k$-th element of `predictions` must be the prediction corresponding to the $k$-th element of `instances` for all $1 \le k \le n$, where n is the number of input instances. The length of `predictions` must equal that of `instances`.
 
 </details>
 
 ## OCR
 
-Your OCR challenge is to read text in a scanned document.
-
-Given an image of a scanned document, your model is expected to produce a string transcription of the contents of the document.
+Your OCR challenge is to read text in a scanned document. Given an image of a scanned document, your model is expected to produce a transcription of the contents of the document.
 
 fonts
 
@@ -210,17 +214,27 @@ english, numerals and punctuation present
 
 ### Document layouts
 
+TODO
+
 ### Training data
 
-Provided with each image are word-, line-, and paragraph-level bounding boxes which you can use to train your OCR model. This data is provided in hOCR format, though you can easily convert it to other formats as necessary. [Read more about hOCR.](https://en.wikipedia.org/wiki/HOCR)
+Provided with each image are word-, line-, and paragraph-level bounding boxes which you can use to train your OCR model. This data is provided in [hOCR](https://en.wikipedia.org/wiki/HOCR) format, though you can easily convert it to other formats as necessary.
 
 ### Track variations
 
 ### Scoring
 
-Your OCR model is scored based on the accuracy of its prediction, measured by its character error rate (CER). Your score is calculated using this formula:
+Your OCR model is scored based on the accuracy of its transcript. The score is calculated by $1 - CER$, where CER is the character error rate as calculated by [JiWER](https://jitsi.github.io/jiwer/). Before computing the CER between predicted and ground truth transcripts, the following transforms are applied to the predicted transcript:
 
-$$\mathrm{score} = 1 - \mathrm{CER}$$
+```python
+jiwer.Compose([
+    jiwer.SubstituteRegexes({"-": ""}),
+    jiwer.RemoveWhiteSpace(),
+    jiwer.RemoveMultipleSpaces(),
+    jiwer.Strip(),
+    jiwer.ReduceToListOfListOfChars(),
+])
+```
 
 <details>
 
@@ -228,9 +242,7 @@ $$\mathrm{score} = 1 - \mathrm{CER}$$
 
 ### Input
 
-The input is sent via a POST request to the `/ocr` route on port `5003`.
-
-The input is a JSON object with this structure:
+The input is sent via a POST request to the `/ocr` route on port 5003. It is a JSON document structured as such:
 
 ```JSON
 {
@@ -238,14 +250,13 @@ The input is a JSON object with this structure:
     {
       "key": 0,
       "b64": "BASE64_ENCODED_IMAGE"
-    }
+    },
+    ...
   ]
 }
 ```
 
-The `"b64"` key of each object in `"instances"` contains a base-64 encoded JPG image, at a size of 2481 by 3544 pixels (width by height), with single-channel (grayscale) 8-bit color depth. The image is a scan of a document containing text.
-
-The length of the `"instances"` array is indeterminate.
+The `b64` key of each object in the `instances` list contains the base64-encoded bytes of the input image in JPEG format. The length of the `instances` list is variable.
 
 ### Output
 
@@ -255,14 +266,15 @@ Your route handler function must return a `dict` with this structure:
 {
     "predictions": [
         "Predicted transcript one.",
-        "Predicted transcript two."
+        "Predicted transcript two.",
+        ...
     ]
 }
 ```
 
-Each string in `"predictions"` is the OCR prediction for the corresponding image.
+where each string in `predictions` is the predicted OCR transcription for the corresponding audio file.
 
-The order of predictions in `"predictions"` must match the order in the `"instances"` object in the input JSON. There must be one prediction for every input.
+The $k$-th element of `predictions` must be the prediction corresponding to the $k$-th element of `instances` for all $1 \le k \le n$, where n is the number of input instances. The length of `predictions` must equal that of `instances`.
 
 </details>
 
