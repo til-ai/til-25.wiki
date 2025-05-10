@@ -2,14 +2,11 @@ Once your source code is ready for testing and submission, the next step is to b
 
 **Contents**
 - [Prerequisites](#prerequisites)
-- [Introduction to Docker and containers](#introduction-to-docker-and-containers)
-  - [What is Docker? What are containers?](#what-is-docker-what-are-containers)
-  - [How will Docker be used in TIL-AI?](#how-will-docker-be-used-in-til-ai)
-  - [How do I use Docker?](#how-do-i-use-docker)
 - [Configuring your build](#configuring-your-build)
-  - [1. Specify dependencies to install](#1-specify-dependencies-to-install)
-  - [2. Write your Dockerfile](#2-write-your-dockerfile)
-  - [3. Ensure your code works offline](#3-ensure-your-code-works-offline)
+  - [Docker crash course](#docker-crash-course)
+  - [Specify dependencies to install](#specify-dependencies-to-install)
+  - [Write your Dockerfile](#write-your-dockerfile)
+  - [Ensure your code works offline](#ensure-your-code-works-offline)
 - [Build your image](#build-your-image)
 - [For power users](#for-power-users)
 - [Further reading](#further-reading)
@@ -18,31 +15,32 @@ Once your source code is ready for testing and submission, the next step is to b
 
 You should already have set up your Vertex AI Workbench. You should also have code and models that are ready to be tested or submitted.
 
-## Introduction to Docker and containers
-
-We'll use [Docker](https://docs.docker.com/get-started/docker-overview/) to containerize your code, dependencies, and assets (like model weights).
-
-### What is Docker? What are containers?
-
-Containers are lightweight, portable environments that run the same way everywhere, whether in your Vertex AI Workbench, on your laptop, or in the cloud. The foundation of every container is an _image_, which is a blueprint for what the container should contain and how it should behave. You can think of containers as instances of images.
-
-Docker is a piece of software that helps us build, run and manage containers. Check out the [Docker unit of the TIL-AI curriculum](https://drive.google.com/drive/folders/1C-BP9-9_yfsV0AHtiIz-LM76FHoBTJh9?usp=sharing) to learn more.
-
-### How will Docker be used in TIL-AI?
-
-Your submission for each task will be built into a separate Docker image. This makes it easier for us to run and score your models.
-
-### How do I use Docker?
-
-First you write a Dockerfile, which describes how to build your image (e.g. by specifying which files to copy and which installation commands to run). Building an image is similar to creating a whole new computer with only what you need inside it.
-
-You then _build_ the image, give it a _tag_ (a name and version), and optionally _push_ it to a container registry so others can access it.
-
-To execute your code, you _run_ a container from that image.
-
 ## Configuring your build
 
-### 1. Specify dependencies to install
+We'll use [Docker](https://docs.docker.com/get-started/docker-overview/) to containerize your code, dependencies, and assets (like model weights). Your submission for each task will be built into separate Docker images, which can be run and submitted independently.
+
+<details>
+
+<summary>If you're not familiar with Docker, expand this section for a quick overview.</summary>
+
+### Docker crash course
+
+Docker is a software tool that helps developers build, run and manage containers. Check out the [Docker unit of the TIL-AI curriculum](https://drive.google.com/drive/folders/1C-BP9-9_yfsV0AHtiIz-LM76FHoBTJh9?usp=sharing) to learn more.
+
+_Containers_ are lightweight, portable environments that run the same way everywhere, whether in your Vertex AI Workbench, on your laptop, or in the cloud. The foundation of every container is an _image_, which is a blueprint for what the container should contain and how it should behave. You can think of containers as instances of images.
+
+The general Docker workflow involves these steps:
+
+1. Write a Dockerfile, which describes how to build your image (e.g. by specifying which files to copy and which installation commands to run).
+   * Building an image is similar to creating a whole new computer with only what you need inside it.
+2. _Build_ the image, give it a _tag_ (a name and version), and optionally _push_ it to a container registry so others can access it.
+3. To execute your code, you _run_ a container from that image.
+
+---
+
+</details>
+
+### Specify dependencies to install
 
 Dependencies are the third-party packages you import, such as `pytorch` or `numpy`. Because Docker builds an entirely isolated image containing everything your code needs to run, you need to tell Docker which packages to install.
 
@@ -57,7 +55,7 @@ Remember that your submission for each task is built into a separate image. Henc
 
 [Read more about the `requirements.txt` file.](https://www.freecodecamp.org/news/python-requirementstxt-explained/)
 
-### 2. Write your Dockerfile
+### Write your Dockerfile
 
 The `Dockerfile` provides Docker with step-by-step instructions for building your image.
 
@@ -71,7 +69,7 @@ Here are some things you might wish to change:
 
 [Read more about `Dockerfile`.](https://docs.docker.com/build/concepts/dockerfile/)
 
-### 3. Ensure your code works offline
+### Ensure your code works offline
 
 Your Docker container won't have access to the Internet when it's being evaluated, so make sure to download your model weights into your `src/` folder before building the image.
 
