@@ -38,8 +38,7 @@ Make sure you're logged in to the correct Google account. This is the account us
 Open the [Vertex AI Workbench for TIL-AI 2025](https://console.cloud.google.com/vertex-ai/workbench/instances&project=til-ai-2025). You'll see a list of instances, each labelled `instance-TEAM_ID`. To find your instance, filter by the instance name. You'll need to know your [Team ID](#prerequisites).
 
 <!-- filter-vertex-instances -->
-Uploading filter-vertex-instances.mov…
-
+https://github.com/user-attachments/assets/23106b8c-1d39-4227-bb91-3c560424c7d7
 
 > [!TIP]
 > After you've typed the filter, take a look at the webpage URL in your browser's address bar. You'll see it now ends with `&pageState=(%22WorkbenchInstances%22: ...`. If you bookmark this entire link, the next time you open it, the filter will already be applied.
@@ -47,7 +46,7 @@ Uploading filter-vertex-instances.mov…
 Next, you need to start your instance. Your instance is a computer that lives in the cloud; just like a normal computer, you need to boot it up. Select the checkbox for your instance, then click **Start**. This might take a few minutes.
 
 <!-- start-instance -->
-Uploading start-instance.mov…
+https://github.com/user-attachments/assets/928cdf3d-f5e6-4fee-920a-a7c00634ef4f
 
 The icon to the left of your instance name is its status. A gray circle with a square inside means your instance is stopped (shut down). A loading indicator means it's currently starting up. A green checkmark means it's started and running.
 
@@ -98,14 +97,14 @@ If you're familiar with Jupyter Notebooks, you'll be right at home. You can writ
 Next, let's create our first terminal. This is similar to Command Prompt on Windows and Terminal on macOS; it lets you run commands through a command line. In the **Launcher**, click the **Terminal** button, under **Other**.
 
 <!-- terminal-hello-world -->
-Uploading terminal-hello-world.mov…
+https://github.com/user-attachments/assets/35b0dc88-5797-406a-90ec-67c74a771daa
 
 The terminal uses Bash, the standard shell scripting language. You don't need in-depth knowledge of it, but you'll need how to run simple commands using the terminal. In this Wiki (and many other docs), if you see an instruction that says "Run this:", and then some code that looks like `app command --options`, it means to run it in the Terminal. [Learn more about shell scripting.](https://www.freecodecamp.org/news/shell-scripting-crash-course-how-to-write-bash-scripts-in-linux/)
 
 You can also run Bash commands inside Jupyter Notebooks. Just create a new cell, and type `!` before your Bash command. That line will be run as a shell script, not Python.
 
 <!-- notebook-shell-script -->
-Uploading notebook-shell-script.mov…
+https://github.com/user-attachments/assets/217707ca-f92b-4759-b9a4-6c4372c3bfe6
 
 Finally, let's take a look at how to create and run Python `.py` files. Head back into the launcher, and create a **Python File** and a **Terminal** (both of which are under **Other**). Then, save your Python file, and run it from the terminal using the command `python your_filename.py`
 
@@ -118,7 +117,7 @@ https://github.com/user-attachments/assets/d5a279f0-9383-4298-a9b8-f2f5293589c0
 After you open many terminals, consoles, and files, they can get a bit tricky to manage. If a terminal is unresponsive, you'll want to be able to force it to close. To do this, open the Left Sidebar, and click the **Running Terminals and Kernels** tab. You can then see a list of open tabs, kernels, and terminals, which you can shut down individual or all at once. Think of it like Task Manager on Windows or Force Quit on macOS.
 
 <!-- shut-down-terminals -->
-Uploading shut-down-terminals.mov…
+https://github.com/user-attachments/assets/0328f09d-87a3-4ca8-aec8-b30823907fd5
 
 There are many other files you can create through launcher. You can create any text-based file (such as `.json`, `Dockerfile`, etc.) by creating a standard `.txt` file through the Launcher, and renaming the file with the correct extension. You can also upload any file you like from your computer.
 
