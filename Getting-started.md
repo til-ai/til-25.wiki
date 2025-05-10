@@ -35,7 +35,7 @@ If you're already familiar with Vertex AI, you can [skip ahead](#clone-the-templ
 
 Make sure you're logged in to the correct Google account. This is the account using which you completed the Onboarding Form.
 
-Open the [Vertex AI Workbench for TIL-AI 2025](https://console.cloud.google.com/vertex-ai/workbench/instances&project=til-ai-2025). You'll see a list of instances, each labelled `instance-TEAM_ID`. To find your instance, filter by the instance name. You'll need to know your [Team ID](#prerequisites).
+Open the [Vertex AI Workbench for TIL-AI 2025](https://console.cloud.google.com/vertex-ai/workbench/instances?project=til-ai-2025). You'll see a list of instances, each labelled `instance-TEAM_ID`. To find your instance, filter by the instance name. You'll need to know your [Team ID](#prerequisites).
 
 <!-- filter-vertex-instances -->
 https://github.com/user-attachments/assets/23106b8c-1d39-4227-bb91-3c560424c7d7
