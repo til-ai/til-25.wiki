@@ -63,7 +63,7 @@ Each challenge's score is calculated by a weighted sum of accuracy/reward and in
 | ASR       | 75%                    | 25%                |
 | CV        | 75%                    | 25%                |
 | OCR       | 75%                    | 25%                |
-| RL        | 80%                    | 20%                |
+| RL        | 75%                    | 25%                |
 
 The speed score is calculated by:
 
