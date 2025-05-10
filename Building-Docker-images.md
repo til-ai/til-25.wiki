@@ -131,7 +131,7 @@ REPOSITORY       TAG       IMAGE ID        CREATED         SIZE
 myteam-ocr       latest    ba6519ee9de1    1 minute ago    176MB
 ```
 
-The next step is to [test your image locally](Local-testing).
+The next step is to [test your image](Testing-models).
 
 ## For power users
 

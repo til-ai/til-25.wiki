@@ -10,7 +10,7 @@ To get your score recorded, you need to submit your model for evaluation.
 
 You should already have built your Docker image, following the instructions in [Building Docker images](Building-Docker-images).
 
-We recommend that you first [test your model locally](Local-testing) to catch errors earlier.
+We recommend that you first [test your model locally](Testing-models) to catch errors earlier.
 
 ## Submitting your model
 

@@ -3,7 +3,7 @@
 **Basics**
 * [Getting started](Getting-started)
 * [Building Docker images](Building-Docker-images)
-* [Local testing](Local-testing)
+* [Testing models](Testing-models)
 * [Submitting models](Submitting-models)
 * [Challenge specifications](Challenge-specifications)
 * [RL with `til_environment`](RL-with-til_environment)

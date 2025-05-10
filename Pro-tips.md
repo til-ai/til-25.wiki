@@ -99,7 +99,7 @@ Because the folder behaves like a normal folder, you can continue to use regular
 
 ## Submissions
 
-Before you submit, especially for the first time, make sure you [test your image locally](Local-testing) to make sure it's working, and get a rough idea of the score. It might take quite a while to get your results back after submitting &mdash; you don't want to find out, after a long wait, that all your cases errored out because of a silly mistake like forgetting to import a package. Local testing happens in your Vertex AI Workbench, so you can see full error logs and which exact test cases failed, which you can't do for submitted models.
+Before you submit, especially for the first time, make sure you [test your image](Testing-models) in your Vertex AI Workbench to make sure it's working, and get a rough idea of the score. It might take quite a while to get your results back after submitting &mdash; you don't want to find out, after a long wait, that all your cases errored out because of a silly mistake like forgetting to import a package. Local testing happens in your Vertex AI Workbench, so you can see full error logs and which exact test cases failed, which you can't do for submitted models.
 
 Submit early. Don't put it off all the way until just before the deadline. The submission time is based on when your model is pushed to Artifact Registry and received by our server. As the deadline approaches, many teams submit models in the dying minutes, which can lead to network congestion and rate limiting. If your model doesn't arrive on time, it won't be counted.
 
