@@ -30,9 +30,9 @@ This will push your model to Google Artifact Registry and submit it for evaluati
 
 ## For power users
 
-Using the `til` CLI is the best option for the vast majority of participants. Though you can avoid `til submit` by running its constituent steps manually, there is almost never a need to do so.
+Using the `til` CLI is the best option for the vast majority of participants. Though you can avoid `til submit` by running its constituent steps manually, there is almost never a need to do so. 
 
-The one exception is if you prefer to train your models on your local machine, in which case your images will be built entirely locally, and you'll want to submit your model directly from there. If you're only using your local machine to write code, while your training still takes place on Vertex AI, you won't need to do this. Since this section is for participants who are already familiar with AI development, we'll gloss over some beginner-level details.
+The one exception is if you prefer to train your models on your local machine, in which case your images will be built entirely locally, and you may want to submit your model directly from there. We do not formally support submitting from your own local machine, and thus have not fully tested the following submission process. We recommend doing your model training and submission on your Vertex AI Workbench Instance. If you're only using your local machine to write code, while your training still takes place on Vertex AI, you won't need to deal with any of this. Since this section is for participants who are already familiar with AI development, we'll gloss over some beginner-level details.
 
 `til submit` runs three commands to submit your model:
 * `docker tag` to tag your model image with the URI of your team's repository on Google Artifact Registry.
@@ -43,6 +43,8 @@ You need to tag your Docker image with your team's Google Artifact Registry repo
 * If your team ID begins with a numeral, your repo URI is `asia-southeast1-docker.pkg.dev/til-ai-2025/repo-til-25-TEAM_ID`;
 * Otherwise, your repo URI is `asia-southeast1-docker.pkg.dev/til-ai-2025/TEAM_ID-repo-til-25`.
 
+First, you'll have to make sure Docker is able to push to your team's Artifact Registry repository. Run the `gcloud auth print-access-token` command from your Vertex AI instance, and use that to run `docker login -u oauth2accesstoken -p YOUR_ACCESS_TOKEN_HERE https://asia-southeast1-docker.pkg.dev` from your local machine. Refer to the docs on [configuring Docker authentication to Artifact Registry](https://cloud.google.com/artifact-registry/docs/docker/authentication#token) for details. 
+
 Here are the flags you need to pass to `gcloud ai models upload`:
 * `--region`: `asia-southeast1`
 * `--display-name`: The name of your image.
@@ -52,12 +54,12 @@ Here are the flags you need to pass to `gcloud ai models upload`:
 * `--container-ports`: The port on which your server is listening. This is different for each model; check the [Challenge specifications](Challenge-specifications) for the input and output format.
 * `--version-aliases`: `default`
 
-If you're submitting locally, you need to authenticate your local `gcloud` client as your team's service account, using `gcloud auth activate-service-account`. You'll also have to authenticate Docker to your team's Artifact Registry repository by following [these instructions](https://cloud.google.com/artifact-registry/docs/docker/authentication). Your team's service account email address follows the naming scheme `svc-{team_id}@til-ai-2025.iam.gserviceaccount.com`.
+To submit locally, you will likely need to use the same access token you generated earlier to authenticate requests from your local `gcloud` client by writing them to a file and passing in the `--access-token-file your/access/token/file` CLI argument to your `gcloud ai models upload` command.
 
 ## Further reading
 
 * About Docker tags: https://docs.docker.com/docker-hub/repos/manage/hub-images/tags
 * Build and push your first image: https://docs.docker.com/get-started/introduction/build-and-push-first-image/
 * Docs for `gcloud ai models upload` : https://cloud.google.com/sdk/gcloud/reference/ai/models/upload
-* Docs for `gcloud auth activate-service-account`: https://cloud.google.com/sdk/gcloud/reference/auth/activate-service-account
+* Docs for `gcloud auth print-service-token`: https://cloud.google.com/sdk/gcloud/reference/auth/print-access-token
 * Configure authentication to Artifact Registry for Docker: https://cloud.google.com/artifact-registry/docs/docker/authentication

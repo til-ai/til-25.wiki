@@ -15,6 +15,7 @@ Welcome, Guardian! This is your first-time setup guide to get you up and running
 - [For power users](#for-power-users)
   - [Using `gh` to persist Git credentials](#using-gh-to-persist-git-credentials)
   - [Developing locally](#developing-locally)
+  - [Downloading the training data locally](#downloading-the-training-data-locally)
 - [Further reading](#further-reading)
 
 ## Prerequisites
@@ -285,6 +286,14 @@ If you'd like to do it anyway, here's an overview:
 </details>
 
 Even if you prefer to develop locally, we recommend against [submitting your models](Submitting-models) for evaluation from your local machine. Run the command from either the Vertex AI web interface or via SSH. Your Vertex AI Workbench is already set up with the tools and permissions to run submission seamlessly. If you really feel the need to do so, we've written [a brief guide](Submitting-models#for-power-users).
+
+### Downloading the training data locally
+We'd honestly rather you not run up our data egress bill on GCP, but if you really insist, one of your fellow participants has figured out how to do it.
+
+1. From your Vertex AI Workbench Instance, run `gcloud auth print-access-token`. See the [GCP docs]( https://cloud.google.com/sdk/gcloud/reference/auth/print-access-token) for details.
+2. Write this access token to a file on your local machine.
+3. Use this access token to authenticate your subsequent requests e.g. `gcloud storage cp -r gs://til-ai-2025-novice --access-token-file your/access/token/file .`
+4. Note that the access token expires after 30 mins to an hour, and the download takes longer than that, so you may have to refresh the token a couple times and repeat the process.
 
 ## Further reading
 
