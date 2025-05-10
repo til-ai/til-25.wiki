@@ -322,7 +322,7 @@ The Scout's objective is to:
 The Guards' objective is to:
 * Capture the Scout.
 
-The game ends when the time is up, or when the Scout is captured.
+The game takes place over discrete time steps. All agents move in step, and at the same rate. The game ends when 100 time steps elapse, or when the Scout is captured, whichever happens first.
 
 **Reconnaissance Points** are evenly distributed across the map, one per grid cell. The Scout collects Reconnaissance Points by traveling to the cell in which it is located. After a Reconnaissance Point is collected, it never respawns. Nothing happens when a Guard travels to a cell with a Reconnaissance Point.
 
@@ -330,8 +330,6 @@ The game ends when the time is up, or when the Scout is captured.
 
 > [!NOTE]
 > During Qualifiers, each challenge (ASR, CV, OCR, and RL) is evaluated and scored separately. The RL agent will continue to receive rewards for activating challenges, but no challenge is actually sent to the ASR, CV, or OCR models, and their performance has no effect on the RL score.
-
-The game takes place over discrete time steps. All agents move in step, and at the same rate.
 
 ### Observation space
 
@@ -345,7 +343,7 @@ The RL environment uses a discrete observation space. Observations are provided 
 #### Viewcone
 The observation for each tile is represented as an 8-bit unsigned integer.
 
-Agents can see 3 tiles ahead in the forward direction and 2 tiles ahead in other directions. Agents can also hear the presence of other agents so long as the other agents are within the viewcone, even if there are no sightlines to the other agents' locations. Each tile within the viewcone is represented as an 8-bit set of binary flags, where the 2 least significant bits denote tile information, while the other 6 bits denote tile occupancy and wall information. 
+Agents can see 3 tiles ahead in the forward direction and 2 tiles ahead in other directions. Agents can also hear the presence of other agents so long as the other agents are within the viewcone, even if there are no sightlines to the other agents' locations. Each tile within the viewcone is represented as an 8-bit set of binary flags, where the 2 least significant bits denote tile information, while the other 6 bits denote tile occupancy and wall information.
 
 | Value of last 2 bits (`tile & 0b11`) | Meaning            |
 | ------------------------------------ | ------------------ |
@@ -404,7 +402,7 @@ For the Advanced track, the map used in the environment will vary for each match
 
 ### Scoring
 
-For the automated evaluation, the score returned will be a sum of all rewards attained by the agent during evaluation, divided by the number of rounds, then divided by 100. 
+For the automated evaluation, the score returned will be a sum of all rewards attained by the agent during evaluation, divided by the number of rounds, then divided by 100.
 
 <details>
 
