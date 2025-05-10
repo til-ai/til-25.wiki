@@ -1,5 +1,6 @@
 This page documents the hardware and software infrastructure on which TIL-AI is built.
 
+**Contents**
 - [Repo structure](#repo-structure)
 - [Software infrastructure](#software-infrastructure)
   - [Containerization strategy](#containerization-strategy)
@@ -65,10 +66,10 @@ Below are the hardware specifications of the machines on which your models will 
 | **Operating system**     | Debian 11                          | Ubuntu 24.04 LTS                                |
 | **CUDA Toolkit version** | 11.8                               | 12.8                                            |
 
+> [!IMPORTANT]
+> During Semifinals and Finals, all your models must run **simultaneously** on the physical machine, sharing CPU, GPU, and RAM. We recommend against simply choosing the largest possible models for Qualifiers, because they may not be able to run simultaneously on the Finals machines. There's nothing stopping you from swapping to a different model for Semifinals and Finals after qualifying, but you should carefully consider whether that's the best use of your team's resources.
+
 The GPU for Semifinals and Finals is based on the [Blackwell](https://en.wikipedia.org/wiki/Blackwell_(microarchitecture)) architecture, while the GPU provided by the online development environment is based on [Turing](https://en.wikipedia.org/wiki/Turing_(microarchitecture)).
 
 > [!WARNING]
 > We urge you to avoid changing low-level configurations or having your code rely on obscure features in specific driver versions, because this increases the risk of something breaking between the online and physical environments, which you might not have enough time to fix.
-
-> [!IMPORTANT]
-> During Semifinals and Finals, all your models must run **simultaneously** on the physical machine, sharing CPU, GPU, and RAM. We recommend against simply choosing the largest possible models for Qualifiers, because they may not be able to run simultaneously on the Finals machines. There's nothing stopping you from swapping to a different model for Semifinals and Finals after qualifying, but you should carefully consider whether that's the best use of your team's resources.

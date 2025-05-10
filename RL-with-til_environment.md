@@ -1,5 +1,6 @@
 This page introduces the basics of using the `til_environment` package to run your RL models.
 
+**Contents**
 - [Setup](#setup)
 - [Usage](#usage)
 - [Running the environment](#running-the-environment)
@@ -134,7 +135,7 @@ class RLManager:
     def __init__(self):
         self.space = ...
         self.model = ...
-    
+
     def rl(self, observation: dict[str, int | list[int]]) -> int:
         ...
 
