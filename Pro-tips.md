@@ -104,4 +104,4 @@ Before you submit, especially for the first time, make sure you [test your image
 Submit early. Don't put it off all the way until just before the deadline. The submission time is based on when your model is pushed to Artifact Registry and received by our server. As the deadline approaches, many teams submit models in the dying minutes, which can lead to network congestion and rate limiting. If your model doesn't arrive on time, it won't be counted.
 
 > [!NOTE]
-> Changes have been made to the leaderboard in 2025. Instead of showing your *last* result, it now shows your *best* result. If two teams have the same result, the submission time is now used as a tie-breaker, with the earlier high-scoring submission ranking higher.
+> Changes have been made to the leaderboard in 2025. Instead of showing your *last* result, it now shows your *best* result. If two teams have the same result, the submission time is now used as a tie-breaker, with the earlier high-scoring submission ranking higher. Learn more about this change on the [Blog](Blog).
