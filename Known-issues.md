@@ -2,12 +2,24 @@ Known issues and how to work around them.
 
 **Contents**
 - [Vertex AI Workbench](#vertex-ai-workbench)
+  - [Data/team directories are missing on startup](#datateam-directories-are-missing-on-startup)
   - [Unresponsive JupyterLab instance](#unresponsive-jupyterlab-instance)
   - [NVIDIA driver not recognized](#nvidia-driver-not-recognized)
 - [Dependencies](#dependencies)
   - [`transformers` incompatibility with `torch_xla`](#transformers-incompatibility-with-torch_xla)
 
 ## Vertex AI Workbench
+
+### Data/team directories are missing on startup
+
+On startup, the directories in `/home/jupyter` are sometimes missing. Don't panic, your data is not lost! The data in those directories aren't stored in your local filesystem, but are instead [Google Cloud Storage buckets](https://cloud.google.com/storage/docs/buckets) mounted using [`gcsfuse`](https://cloud.google.com/storage/docs/cloud-storage-fuse/overview). As such, they just need to be recreated and remounted:
+
+```bash
+mkdir $TEAM_TRACK
+mkdir $TEAM_NAME
+sudo mount $TEAM_TRACK
+sudo mount $TEAM_NAME
+```
 
 ### Unresponsive JupyterLab instance
 
