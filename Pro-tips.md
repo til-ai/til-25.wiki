@@ -13,7 +13,7 @@ You can, of course, choose which of these suggestions to take on, and we encoura
 
 The Vertex AI Workbench is a full GPU-equipped JupyterLab environment, which behaves as you'd expect a typical Python + Jupyter environment to. It's an entire virtual machine you can access on the fly.
 
-You can start and stop your notebook instance from the [Google Cloud Platform UI](https://console.cloud.google.com/vertex-ai/workbench/instances?project=dsta-angelhack). Though instances will automatically shut down after 30 minutes of inactivity, it is preferred that you shut it down yourself after you are done, to reduce the costs associated with your compute and reduce the risk of accidentally corrupting your instance.
+You can start and stop your notebook instance from the [Google Cloud Platform UI](https://console.cloud.google.com/vertex-ai/workbench/instances?project=til-ai-2025). Though instances will automatically shut down after 30 minutes of inactivity, it is preferred that you shut it down yourself after you are done, to reduce the costs associated with your compute and reduce the risk of accidentally corrupting your instance.
 
 Vertex AI instances have been known to break in the past, which sometimes required resetting. To make sure you don't lose valuable work, we strongly recommend you back up your code and important model weights &mdash; we've outlined a few suggestions here.
 
