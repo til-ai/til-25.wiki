@@ -27,7 +27,7 @@ If you're just getting started, your first step is [Getting started](Getting-sta
 
 ## Links
 
-* Use the template repo, [til-ai/til-25](https:github.com/til-ai/til-25), as a starting point for your code.
+* Use the template repo, [til-ai/til-25](https://github.com/til-ai/til-25), as a starting point for your code.
 * This [Wiki](https://github.com/til-ai/til-25/wiki) contains tutorials, specifications, resources, and more.
 * Your [Vertex AI Workbench](https://console.cloud.google.com/vertex-ai/workbench/instances?project=til-ai-2025) on Google Cloud Platform is where you'll do most of your development.
 * The [Guardian's Handbook](https://tribegroup.notion.site/BrainHack-2025-TIL-AI-Guardian-s-Handbook-1885263ef45a80fdb547d0f22741a5ba) houses the Leaderboard and info about the competition.
