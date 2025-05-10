@@ -49,7 +49,7 @@ for agent in env.agent_iter():
     observation, reward, termination, truncation, info = env.last()
 
     if termination or truncation:
-        action = None
+        break
     else:
         # Insert your policy here
         action = env.action_space(agent).sample()
