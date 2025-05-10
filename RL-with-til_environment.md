@@ -36,12 +36,15 @@ The `gridworld.env()` method accepts the following arguments:
 The environment is built with [PettingZoo](https://pettingzoo.farama.org/), a popular multi-agent reinforcement learning (MARL) environment library. Run it as such:
 
 ```python
+working code snippet electric boogaloo:
+```python
 from til_environment import gridworld
 
 env = gridworld.env(
-    render_mode="human",  # Render the map
-    debug=True,           # Enable debug mode
-    novice=True,          # Use same map layout every time (for Novice teams only)
+    env_wrappers=[],  # clear out default env wrappers
+    render_mode="human",  # Render the map; not visible on Workbench
+    debug=True,  # Enable debug mode
+    novice=True,  # Use same map layout every time (for Novice teams only)
 )
 env.reset(seed=42)
 
