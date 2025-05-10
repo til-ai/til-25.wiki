@@ -14,3 +14,4 @@
 **Diving deeper**
 * [Pro tips](Pro-tips)
 * [Infrastructure](Infrastructure)
+* [Blog](Blog)
