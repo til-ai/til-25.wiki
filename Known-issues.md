@@ -3,7 +3,7 @@ Known issues and how to work around them.
 **Contents**
 - [Vertex AI Workbench](#vertex-ai-workbench)
   - [Data/team directories are missing on startup](#datateam-directories-are-missing-on-startup)
-  - [Unresponsive JupyterLab instance](#unresponsive-jupyterlab-instance)
+  - [Unresponsive or 502 Error on JupyterLab instance](#unresponsive-or-502-error-on-jupyterlab-instance)
   - [NVIDIA driver not recognized](#nvidia-driver-not-recognized)
 - [Dependencies](#dependencies)
   - [`transformers` incompatibility with `torch_xla`](#transformers-incompatibility-with-torch_xla)
@@ -21,9 +21,9 @@ sudo mount $TEAM_TRACK
 sudo mount $TEAM_NAME
 ```
 
-### Unresponsive JupyterLab instance
+### Unresponsive or 502 Error on JupyterLab instance
 
-Sometimes, the JupyterLab environment can fail or become unresponsive. Forcing a hard browser refresh (`Ctrl-Shift-R` on Windows or `Cmd-Shift-R` on Mac) on your browser page usually solves this.
+Sometimes, when you click on `Open JupyterLab`, the JupyterLab environment fails to load, instead displaying "502. That's an error. That's all we know." Alternatively, the JupyterLab instance can sometimes become unresponsive. This is generally due to a transient network issue of some kind, and is usually fixed by forcing a hard browser refresh (`Ctrl-Shift-R` on Windows or `Cmd-Shift-R` on Mac) on your browser page.
 
 ### NVIDIA driver not recognized
 
