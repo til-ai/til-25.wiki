@@ -258,7 +258,7 @@ This section isn't necessary to get your environment set up. But, we know there 
 
 If you're annoyed by having to repeatedly authenticate Git commnads, you can install the GitHub CLI, `gh` using `apt-get`. Then, you can `gh auth login` once with your PAT, and your credentials will be persisted. If you do this, remember that your Vertex AI Workbench is shared between all your teammates, so when you log in, they'll be logged in with your PAT too. This also means only one member of your team can be logged in at a time. You can log out using `gh auth logout`.
 
-If you'd like to stick to your favorite local dev tools like Visual Studio Code, you can [SSH into your JupyterLab instance](https://cloud.google.com/vertex-ai/docs/workbench/instances/ssh-access) in your Vertex AI Workbench. Most code editors have extensions that let you develop remotely via SSH; [here's one for VS Code](https://code.visualstudio.com/docs/remote/ssh).
+If you'd like to stick to your favorite local dev tools like Visual Studio Code, you can [SSH into your JupyterLab instance](https://cloud.google.com/vertex-ai/docs/workbench/instances/ssh-access) in your Vertex AI Workbench. Most code editors have extensions that let you develop remotely via SSH; [here's one for VS Code](https://code.visualstudio.com/docs/remote/ssh). If you want to do this, ping `@tech` from your team's private Discord channel so we can grant your account the necessary permissions.
 
 Alternatively, a simpler but slightly more manual method is to clone the repo locally using Git, then push and pull between your local machine and the Vertex AI Workbench.
 
