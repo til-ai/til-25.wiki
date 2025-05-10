@@ -13,6 +13,8 @@ Welcome, Guardian! This is your first-time setup guide to get you up and running
 - [Set up your development environment](#set-up-your-development-environment)
   - [About Python virtual environments](#about-python-virtual-environments)
 - [For power users](#for-power-users)
+  - [Using `gh` to persist Git credentials](#using-gh-to-persist-git-credentials)
+  - [Developing locally](#developing-locally)
 - [Further reading](#further-reading)
 
 ## Prerequisites
@@ -256,15 +258,31 @@ And now you're all set up, so get coding! Take a peek at the sidebar (on the rig
 
 This section isn't necessary to get your environment set up. But, we know there are lots of power users amongst our participants who'd like to use their own workflows for development. Since this section is for them, we'll assume a more experienced audience here.
 
+### Using `gh` to persist Git credentials
+
 If you're annoyed by having to repeatedly authenticate Git commands, you can install the GitHub CLI, `gh` using `apt-get`. Then, you can `gh auth login` once with your PAT, and your credentials will be persisted. If you do this, remember that your Vertex AI Workbench is shared between all your teammates, so when you log in, they'll be logged in with your PAT too. This also means only one member of your team can be logged in at a time. You can log out using `gh auth logout`.
 
-If you'd like to stick to your favorite local dev tools like Visual Studio Code, you can SSH into your JupyterLab instance. Most code editors have extensions that let you develop remotely via SSH; [here's one for VS Code](https://code.visualstudio.com/docs/remote/ssh). Do note that the Workbench instances are configured with a default inactivity timeout of 30 minutes, and activity over SSH does not appear to prevent the instance from timing out. Additionally, there is no guarantee that the instance's public IP address will remain static. If you're willing to accept these limitations and are familiar with how `ssh` works, you should be able to establish an SSH connection to the server like any other. In brief:
-1. Create a new SSH public/private key-pair.
-2. Add your SSH public key to `~/.ssh/authorized_keys` on the server.
-3. Identify your instance's public IP address. One such way is with the following command to get it from your instance's metadata: `curl -H "Metadata-Flavor: Google" http://metadata.google.internal/computeMetadata/v1/instance/network-interfaces/0/access-configs/0/external-ip`
-4. SSH into your instance using its public IP address as you usually would.
+### Developing locally
 
-Alternatively, a simpler but slightly more manual method is to clone the repo locally using Git, then push and pull between your local machine and the Vertex AI Workbench.
+If you'd like to stick to your favorite local dev tools like Visual Studio Code, **we suggest that you clone your Git repo to your local machine**, then push your code to your remote and pull it back into your Vertex AI Workbench. This is by far the simplest and least technical method.
+
+<details>
+
+<summary>We don't recommend using SSH to access your instance. It's far more complex and offers little benefit. But if you insist on doing so, expand this section to learn how.</summary>
+
+Before you start, be aware that Vertex AI Workbench instances are configured to timeout after 30 minutes of inactivity on the **web interface** (which means SSH does not keep the instance alive). Additionally, the public IP address for your instance is not static, which means you'll need to frequently update it. In general, there's very little reason to SSH into your instance.
+
+If you'd like to do it anyway, here's an overview:
+1. Create a new SSH public/private key-pair.
+2. Add your SSH public key to `~/.ssh/authorized_keys` in your instance.
+3. Find your instance's public IP address.
+   ```
+   curl -H "Metadata-Flavor: Google" http://metadata.google.internal/computeMetadata/v1/instance/network-interfaces/0/access-configs/0/external-ip
+   ```
+4. On your local machine, SSH into your instance using its public IP address.
+   * Most code editors have extensions that let you develop remotely via SSH; [here's one for VS Code](https://code.visualstudio.com/docs/remote/ssh).
+
+</details>
 
 Even if you prefer to develop locally, we recommend against [submitting your models](Submitting-models) for evaluation from your local machine. Run the command from either the Vertex AI web interface or via SSH. Your Vertex AI Workbench is already set up with the tools and permissions to run submission seamlessly. If you really feel the need to do so, we've written [a brief guide](Submitting-models#for-power-users).
 
