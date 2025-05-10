@@ -3,6 +3,7 @@ This page details the hardware and software infrastructure on which TIL-AI is ho
 - [Hardware details](#hardware-details)
   - [A note on picking models](#a-note-on-picking-models)
 - [Software details](#software-details)
+  - [Why build separate Docker images for each task?](#why-build-separate-docker-images-for-each-task)
 
 ## Hardware details
 
@@ -25,7 +26,7 @@ Below are the hardware specifications of the machines on which your models will 
 
 You may be tempted to use the absolute largest possible models for Qualifiers. However, for Semifinals and Finals, all your models need to run **simultaneously** on the hardware provided. Take care to ensure that they all fit into the available VRAM of your machine at the same time.
 
-You may opt to swap out your Qualifiers models for smaller ones in preparation for Finals, but note that extra models will require additional effort to train and test.  
+You may opt to swap out your Qualifiers models for smaller ones in preparation for Finals, but note that extra models will require additional effort to train and test.
 
 ## Software details
 
@@ -33,9 +34,9 @@ For qualifiers, we use [Vertex AI batch prediction](https://cloud.google.com/ver
 
 For finals, all your containers for each task will be run simultaneously on our physical machine. A central server will communicate with them in response to real-time events.
 
-> [!NOTE] Why build separate Docker images for each task?
-> In short: without it, dependency management becomes incredibly painful.
-> 
-> Your code for every task is not guaranteed to be compatible with the same version of every dependency you need. For instance, your CV model may depend on CUDA 11.3, while your ASR model requires CUDA 12.0. Participants in past years suffered many a headache brought on by such complications, distracting from the central point of TIL-AI as an *artificial intelligence* competition.
-> 
-> Separating each task into its own container allows you, the participant, to use different versions of Python packages, Linux packages, libraries, CUDA, etc. for each task if necessary. This saves you the time and effort of figuring out how to make your models for every task run on the same versions of every dependency&mdash;an inconvenient undertaking at best, and an impossible one at worst.
+### Why build separate Docker images for each task?
+In short: without it, dependency management becomes incredibly painful.
+
+Your code for every task is not guaranteed to be compatible with the same version of every dependency you need. For instance, your CV model may depend on CUDA 11.3, while your ASR model requires CUDA 12.0. Participants in past years suffered many a headache brought on by such complications, distracting from the central point of TIL-AI as an *artificial intelligence* competition.
+
+Separating each task into its own container allows you, the participant, to use different versions of Python packages, Linux packages, libraries, CUDA, etc. for each task if necessary. This saves you the time and effort of figuring out how to make your models for every task run on the same versions of every dependency&mdash;an inconvenient undertaking at best, and an impossible one at worst.
