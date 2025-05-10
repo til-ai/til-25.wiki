@@ -30,7 +30,7 @@ You may opt to swap out your Qualifiers models for smaller ones in preparation f
 
 ## Software details
 
-For qualifiers, we use [Vertex AI batch prediction](https://cloud.google.com/vertex-ai/docs/predictions/get-batch-predictions) to obtain predictions from your containers for each test data sample. A [Vertex AI Endpoint](https://cloud.google.com/vertex-ai/docs/general/deployment) is created from each submitted container, and HTTP requests are made to that endpoint to trigger prediction.
+For qualifiers, we use [Vertex AI online prediction](https://cloud.google.com/vertex-ai/docs/predictions/get-online-predictions) to obtain predictions from your containers for each test data sample. A [Vertex AI Endpoint](https://cloud.google.com/vertex-ai/docs/general/deployment) is created from each submitted container, and HTTP requests are made to that endpoint to trigger prediction.
 
 For finals, all your containers for each task will be run simultaneously on our physical machine. A central server will communicate with them in response to real-time events.
 
