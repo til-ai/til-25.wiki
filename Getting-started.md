@@ -38,7 +38,8 @@ Make sure you're logged in to the correct Google account. This is the account us
 Open the [Vertex AI Workbench for TIL-AI 2025](https://console.cloud.google.com/vertex-ai/workbench/instances&project=til-ai-2025). You'll see a list of instances, each labelled `instance-TEAM_ID`. To find your instance, filter by the instance name. You'll need to know your [Team ID](#prerequisites).
 
 <!-- filter-vertex-instances -->
-https://github.com/user-attachments/assets/3e4e66d7-8bd5-4f50-a60f-e01d688136dd
+Uploading filter-vertex-instances.mov…
+
 
 > [!TIP]
 > After you've typed the filter, take a look at the webpage URL in your browser's address bar. You'll see it now ends with `&pageState=(%22WorkbenchInstances%22: ...`. If you bookmark this entire link, the next time you open it, the filter will already be applied.
@@ -46,7 +47,7 @@ https://github.com/user-attachments/assets/3e4e66d7-8bd5-4f50-a60f-e01d688136dd
 Next, you need to start your instance. Your instance is a computer that lives in the cloud; just like a normal computer, you need to boot it up. Select the checkbox for your instance, then click **Start**. This might take a few minutes.
 
 <!-- start-instance -->
-https://github.com/user-attachments/assets/1b20d5f8-4124-4308-98e5-743700424d2d
+Uploading start-instance.mov…
 
 The icon to the left of your instance name is its status. A gray circle with a square inside means your instance is stopped (shut down). A loading indicator means it's currently starting up. A green checkmark means it's started and running.
 
@@ -63,7 +64,7 @@ Once your instance has started, click **Open JupyterLab** to access your team's 
 You'll now see something like this. This interface is called JupyterLab.
 
 <!-- workbench-start-page -->
-![workbench-start-page](https://github.com/user-attachments/assets/ec10fd23-f0f3-4e5a-81c5-3c36f98d8824)
+![workbench-start-page](https://github.com/user-attachments/assets/0cdfa334-d712-4817-ab02-36bb0af96a78)
 
 Let's run through the main components.
 
@@ -90,26 +91,26 @@ If the **Launcher** isn't already open, click the **File Browser** in the Left S
 Let's start with something familiar. To create a Jupyter Notebook, click the **Python 3 (ipykernel)** button under **Notebook**.
 
 <!-- notebook-hello-world -->
-https://github.com/user-attachments/assets/0a8087ce-2479-4e5a-9968-dd8a8faf8b00
+https://github.com/user-attachments/assets/308666f1-98f8-403a-a32c-ca4766305ae0
 
 If you're familiar with Jupyter Notebooks, you'll be right at home. You can write Python and documentation, and run your code right from your notebook. For the uninitiated, Jupyter Notebooks let you run Python code in small chunks (called "cells"), and handle some of the tedious work of manually running pure `.py` files, which makes it convenient to test with. [Learn more about Jupyter Notebooks.](https://realpython.com/jupyter-notebook-introduction/)
 
 Next, let's create our first terminal. This is similar to Command Prompt on Windows and Terminal on macOS; it lets you run commands through a command line. In the **Launcher**, click the **Terminal** button, under **Other**.
 
 <!-- terminal-hello-world -->
-https://github.com/user-attachments/assets/124fba3c-c7fc-4c3a-a286-566f79539c43
+Uploading terminal-hello-world.mov…
 
 The terminal uses Bash, the standard shell scripting language. You don't need in-depth knowledge of it, but you'll need how to run simple commands using the terminal. In this Wiki (and many other docs), if you see an instruction that says "Run this:", and then some code that looks like `app command --options`, it means to run it in the Terminal. [Learn more about shell scripting.](https://www.freecodecamp.org/news/shell-scripting-crash-course-how-to-write-bash-scripts-in-linux/)
 
 You can also run Bash commands inside Jupyter Notebooks. Just create a new cell, and type `!` before your Bash command. That line will be run as a shell script, not Python.
 
 <!-- notebook-shell-script -->
-https://github.com/user-attachments/assets/3ac67efd-fcac-4b60-89b3-b44191afc3ea
+Uploading notebook-shell-script.mov…
 
 Finally, let's take a look at how to create and run Python `.py` files. Head back into the launcher, and create a **Python File** and a **Terminal** (both of which are under **Other**). Then, save your Python file, and run it from the terminal using the command `python your_filename.py`
 
 <!-- running-python -->
-https://github.com/user-attachments/assets/5010a824-13fb-444e-a692-0d801fa89ded
+https://github.com/user-attachments/assets/d5a279f0-9383-4298-a9b8-f2f5293589c0
 
 > [!TIP]
 > Re-typing the command to run your Python file every time can get tedious. Luckily, you can press the up arrow key on your keyboard to quickly recall the previous command.
@@ -117,7 +118,7 @@ https://github.com/user-attachments/assets/5010a824-13fb-444e-a692-0d801fa89ded
 After you open many terminals, consoles, and files, they can get a bit tricky to manage. If a terminal is unresponsive, you'll want to be able to force it to close. To do this, open the Left Sidebar, and click the **Running Terminals and Kernels** tab. You can then see a list of open tabs, kernels, and terminals, which you can shut down individual or all at once. Think of it like Task Manager on Windows or Force Quit on macOS.
 
 <!-- shut-down-terminals -->
-https://github.com/user-attachments/assets/77ffe7a0-7e6d-4709-9c5c-edec6d2df741
+Uploading shut-down-terminals.mov…
 
 There are many other files you can create through launcher. You can create any text-based file (such as `.json`, `Dockerfile`, etc.) by creating a standard `.txt` file through the Launcher, and renaming the file with the correct extension. You can also upload any file you like from your computer.
 
