@@ -239,7 +239,7 @@ In your Vertex AI Workbench, create a new terminal, and run this to create a new
 conda create --name env python=3.12
 
 # Activates the "env" environment. You might need to do this for every new terminal.
-conda activate til
+conda activate env
 
 # Installs all the dependencies in requirements-dev.txt.
 pip install -r requirements-dev.txt
