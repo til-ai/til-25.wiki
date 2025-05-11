@@ -292,7 +292,7 @@ We'd honestly rather you not run up our data egress bill on GCP, but if you real
 
 1. From your Vertex AI Workbench Instance, run `gcloud auth print-access-token`. See the [GCP docs]( https://cloud.google.com/sdk/gcloud/reference/auth/print-access-token) for details.
 2. Write this access token to a file on your local machine.
-3. Use this access token to authenticate your subsequent requests e.g. `gcloud storage cp -r gs://til-ai-2025-novice --access-token-file your/access/token/file .`
+3. Use this access token to authenticate your subsequent requests e.g. `gcloud storage cp -r gs://til-ai-25-novice --access-token-file your/access/token/file .`
 4. Note that the access token expires after 30 mins to an hour, and the download takes longer than that, so you may have to refresh the token a couple times and repeat the process.
 
 ## Further reading
