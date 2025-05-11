@@ -9,6 +9,7 @@ Known issues and how to work around them.
   - [NVIDIA driver not recognized](#nvidia-driver-not-recognized)
 - [Dependencies](#dependencies)
   - [`transformers` incompatibility with `torch_xla`](#transformers-incompatibility-with-torch_xla)
+  - [`pettingzoo` incompatibility with `python>=3.13`](#pettingzoo-incompatibility-with-python313)
 
 ## Template Code
 ### "ImportError: attempted relative import with no known parent package" when running CV container
@@ -78,3 +79,6 @@ See also:
 ### `transformers` incompatibility with `torch_xla`
 
 Versions of the Hugging Face `transformers` library `>4.37.0` may not work due to incompatibility with the `torch_xla` library on GCP instances. Unless you have a specific need otherwise, we recommend `transformers==4.37.0`, if you intend on using it.
+
+### `pettingzoo` incompatibility with `python>=3.13`
+We pin the PettingZoo version to version 1.25.0 in `til-25-environment`, which is the newest version of PettingZoo released. However, it is not formally supported  for `python>=3.13`, and will likely throw an error during installation. It is thus advised to be using Python 3.12 for your RL training and inference.

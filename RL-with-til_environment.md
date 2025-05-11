@@ -11,7 +11,7 @@ This page introduces the basics of using the `til_environment` package to run yo
 
 ## Setup
 
-Navigate to the `til-25` repo and install `til_environment` with `pip install -r requirements.txt`.
+Navigate to the `til-25` repo and install the `til_environment` package with `pip install -r requirements-dev.txt`.
 
 ## Usage
 
