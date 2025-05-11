@@ -310,7 +310,7 @@ Given an observation, your model is expected to produce the next action to take 
 
 This section provides a technical overview of the TIL-AI 2025 mission gameplay, and assumes you are already familiar with the concept. Otherwise, take a look at the [Opening Ceremony slides](https://docs.google.com/presentation/d/1b7ZibDFPb6KShap_jHHVTkh5Bq1b70ZvaQlrE5XiC7k/).
 
-Each team's RL agent navigates a maze-like game map in a high-stakes wargame scenario. The map is structured as a grid, to which agents' moves are discretized.
+Each team's RL agent navigates a maze-like game map in a high-stakes wargame scenario. The map is structured as a 16x16 grid, to which agents' moves are discretized.
 
 Each **match** is played by four teams, and consists of four **rounds**. Within each round, each team plays one of two roles: **Scout** or **Guard**. Teams rotate roles between each round, such that the end of a match, each team has played the **Scout** role once and the **Guard** role three times.
 
