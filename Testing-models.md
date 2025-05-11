@@ -3,6 +3,7 @@ After building a Docker image for your model, you can run it locally to test you
 **Contents**
 - [Prerequisites](#prerequisites)
 - [Running your Docker image](#running-your-docker-image)
+  - [Running your container offline](#running-your-container-offline)
 - [Testing your model](#testing-your-model)
 - [Further reading](#further-reading)
 
@@ -32,7 +33,7 @@ docker run -p PORT --gpus all -d IMAGE_NAME:TAG
 docker run -p 5001:5001 --gpus all -d my-team-asr:latest
 ```
 
-Let's break this down. The argument `-p` is the port on which the Docker container will listen for requests. `--gpus all` is an optional flag that tells Docker whether to enable GPUs; you don't need this for every image. Finally, `-d` tells Docker which image ref to run.
+Let's break this down. The argument `-p` is the port on which the Docker container will listen for requests. `--gpus all` is an optional flag that tells Docker whether to enable GPUs; you don't need this for every image. Adding the optional `-d` flag runs the container in detached mode (i.e. in the background). Finally, `my-team-asr:latest` tells Docker which image ref to run.
 
 Here are the ports for each model, and our suggestion for whether to include the `--gpus all` flag. If your model does not require GPU (as is the case for most RL models), your container runs far quicker and lighter without GPUs.
 
@@ -47,6 +48,20 @@ After you run your image, you can run `docker ps` to see a list of running conta
 
 > [!NOTE]
 > Containers and images are not the same. Images are the snapshots of code, dependencies, and other files that you build from your source code. Containers can be thought of as running instances of images. Don't confuse the two. [Learn more.](https://circleci.com/blog/docker-image-vs-container/)
+
+### Running your container offline
+
+To test whether your containers are [able to run fully offline](Building-Docker-images#ensure-your-code-works-offline), you can also run your container with no network connection at all. Note, however, that you will be unable to reach your container on any otherwise-exposed ports.
+
+```Bash
+# Test fully offline
+docker run --network none --gpus all IMAGE_NAME:TAG
+
+# Example:
+docker run --network none --gpus all my-team-asr:latest
+```
+
+If your code runs successfully offline, you should be able to see the `uvicorn` server start up. After that, `docker kill` your container and re-run it with the right port exposed for testing.
 
 ## Testing your model
 
