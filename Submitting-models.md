@@ -12,6 +12,12 @@ You should already have built your Docker image, following the instructions in [
 
 We recommend that you first [test your model locally](Testing-models) to catch errors earlier.
 
+Additionally, you will have to configure Docker to use `gcloud` for authentication with Artifact Registry. This setup should only need to be done once per machine, and can be done by running the following command on your instance:
+
+```bash
+gcloud auth configure-docker asia-southeast1-docker.pkg.dev
+```
+
 ## Submitting your model
 
 **Overview**: Submit your model for evaluation by pushing your Docker image using the `til` command.
