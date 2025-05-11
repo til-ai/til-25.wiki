@@ -1,12 +1,27 @@
 Known issues and how to work around them.
 
 **Contents**
+- [Template Code](#template-code)
+  - ["ImportError: attempted relative import with no known parent package" when running CV container](#importerror-attempted-relative-import-with-no-known-parent-package-when-running-cv-container)
 - [Vertex AI Workbench](#vertex-ai-workbench)
   - [Data/team directories are missing on startup](#datateam-directories-are-missing-on-startup)
   - [Unresponsive or 502 Error on JupyterLab instance](#unresponsive-or-502-error-on-jupyterlab-instance)
   - [NVIDIA driver not recognized](#nvidia-driver-not-recognized)
 - [Dependencies](#dependencies)
   - [`transformers` incompatibility with `torch_xla`](#transformers-incompatibility-with-torch_xla)
+
+## Template Code
+### "ImportError: attempted relative import with no known parent package" when running CV container
+Line 12 of `til-25/cv/cv_server.py` 
+```python
+from .cv_manager import CVManager
+```
+
+This would work if the package was run as a module, but for some reason doesn't work out of the box with `uvicorn`. For a working version, replace that line with:
+
+```python
+from cv_manager import CVManager
+```
 
 ## Vertex AI Workbench
 
