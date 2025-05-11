@@ -88,7 +88,7 @@ The input audio for the Advanced track will contain more noise than those for th
 
 ### Scoring
 
-The accuracy score of your ASR model is calculated by $1 - WER$, where WER is the word error rate as calculated by [JiWER](https://jitsi.github.io/jiwer/). Before computing the WER between predicted and ground truth transcripts, the following transforms are applied to the predicted transcript:
+The accuracy score of your ASR model is calculated by $\max(0, 1 - WER)$, where WER is the word error rate as calculated by [JiWER](https://jitsi.github.io/jiwer/). Before computing the WER between predicted and ground truth transcripts, the following transforms are applied to the predicted transcript:
 
 ```python
 jiwer.Compose([
@@ -246,7 +246,7 @@ The input documents for the Advanced track will be more visually degraded than t
 
 ### Scoring
 
-The accuracy score of your OCR model is calculated by $1 - CER$, where CER is the character error rate as calculated by [JiWER](https://jitsi.github.io/jiwer/). Before computing the CER between predicted and ground truth transcripts, the following transforms are applied to the predicted transcript:
+The accuracy score of your OCR model is calculated by $\max(0, 1 - CER)$, where CER is the character error rate as calculated by [JiWER](https://jitsi.github.io/jiwer/). Before computing the CER between predicted and ground truth transcripts, the following transforms are applied to the predicted transcript:
 
 ```python
 jiwer.Compose([
