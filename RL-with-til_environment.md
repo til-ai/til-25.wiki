@@ -23,7 +23,9 @@ env = gridworld.env()
 ```
 
 The `gridworld.env()` method accepts the following arguments:
-* `env_wrappers`: A list of wrappers to the environment.
+* `env_wrappers`: A list of wrappers for the environment.
+  * If `None`, defaults to a set of example wrappers where the input observation dict is flattened (`FlattenDictWrapper`) and the past 4 output frames are stacked together (`supersuit.frame_stack_v2` with `stack_size=4` and `stack_dim=-1`).
+  * If you don't want to pass in any wrappers, pass in an empty list `[]`.
 * `render_mode`: One of `"human"`, `"rgb_array"`, or `None`.
   * `"human"` renders the environment in a pygame window.
   * `"rgb_array"` returns the environment as a RGB pixel array. Useful for recording videos of your agent's actions for debugging.
@@ -36,8 +38,6 @@ The `gridworld.env()` method accepts the following arguments:
 ## Running the environment
 The environment is built with [PettingZoo](https://pettingzoo.farama.org/), a popular multi-agent reinforcement learning (MARL) environment library. Run it as such:
 
-```python
-working code snippet electric boogaloo:
 ```python
 from til_environment import gridworld
 
