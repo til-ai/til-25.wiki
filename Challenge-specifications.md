@@ -333,7 +333,7 @@ The game takes place over discrete time steps. All agents move in step, and at t
 
 ### Observation space
 
-The RL environment uses a discrete observation space. Observations are provided to your RL agent as a dictionary with four key/value pairs:
+The RL environment uses a discrete observation space. Observations are provided to your RL agent as a dictionary with five key/value pairs:
 * `viewcone`: A 7×5 area around the agent, which extends 2 tiles in the left, rearward, and right directions, and 4 tiles in the forward direction. See [viewcone](#viewcone).
 * `direction`: direction the agent is currently facing. 0 denotes right, 1 down, 2 left, and 3 up.
 * `scout`: 1 if the agent is currently a scout, 0 if the agent is currently a guard.
