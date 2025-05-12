@@ -69,6 +69,10 @@ Here are some things you might wish to change:
 
 [Read more about `Dockerfile`.](https://docs.docker.com/build/concepts/dockerfile/)
 
+Google Cloud provides some guidelines for how to get GPU-enabled custom containers working:
+* [Instructions on getting GPUs working in custom containers.](https://cloud.google.com/vertex-ai/docs/training/containers-overview#gpus_in_custom_containers)
+* [Pre-built base images with CUDA packages and common ML packages pre-installed.](https://cloud.google.com/deep-learning-containers/docs/choosing-container)
+
 ### Ensure your code works offline
 
 Your Docker container won't have access to the Internet when it's being evaluated, so make sure to download your model weights into your `src/` folder before building the image.
