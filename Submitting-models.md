@@ -18,6 +18,8 @@ Additionally, you will have to configure Docker to use `gcloud` for authenticati
 gcloud auth configure-docker asia-southeast1-docker.pkg.dev
 ```
 
+Do also make sure that you are authenticated as your service account. You can check which account you're authenticated as by running `gcloud auth list`. If you're authenticated as the wrong account, you can run `gcloud config set account svc-TEAM-NAME@til-ai-2025.iam.gserviceaccount.com` to fix it.
+
 ## Submitting your model
 
 **Overview**: Submit your model for evaluation by pushing your Docker image using the `til` command.
