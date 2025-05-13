@@ -103,7 +103,7 @@ sudo systemctl stop docker
 # Check whether Docker is stopped. Should print nothing
 ps aux | grep -i docker | grep -v grep
 
-# Copy 
+# Copy old contents to new directory
 sudo rsync -axPS /var/lib/docker/ /home/jupyter/docker
 
 # Reload the daemon
@@ -114,6 +114,9 @@ sudo systemctl restart docker
 
 # Make sure Docker is running with the correct new root dir
 docker info | grep "Docker Root Dir"
+
+# (optional) Test whether you can set up a new container
+docker run grycap/cowsay /usr/games/cowsay "Hello World"
 ```
 
 Once you're confident that everything works, feel free to remove the original Docker directory: `sudo rm -r /var/lib/docker`.
