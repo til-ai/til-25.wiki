@@ -5,6 +5,7 @@ You can, of course, choose which of these suggestions to take on, and we encoura
 **Contents**
 - [Using Vertex AI](#using-vertex-ai)
 - [Preventing Docker bloat](#preventing-docker-bloat)
+  - [Change where Docker images are stored](#change-where-docker-images-are-stored)
 - [Track history and prevent accidents with Git](#track-history-and-prevent-accidents-with-git)
 - [Back up important checkpoints and model weights](#back-up-important-checkpoints-and-model-weights)
 - [Submissions](#submissions)
@@ -77,6 +78,47 @@ docker system prune
 > [!IMPORTANT]
 > Before pruning, double-check that you're not deleting anything important. These commands are irreversible.
 
+### Change where Docker images are stored
+Docker, by default, stores all image and container information in `/var/lib/docker`. This location is on your instance's boot disk, which only has 150GB allocated to it, as compared to the data disk, which has 350GB allocated. You can check your disk utilization with `df -h` to check on how full your various disks are. 
+
+```Bash
+# Check disk utilization, grepping for the relevant disks
+df -h | grep /dev/sd
+```
+
+If you wish to change your Docker image location to e.g. `/home/jupyter/docker`, create a new file `/etc/docker/daemon.json` (using `sudo` as necessary) and add the following, changing the path to whatever new image location that you want:
+
+```json
+{
+    "data-root": "/home/jupyter/docker"
+}
+```
+
+Then, run the following:
+
+```Bash
+# Stop Docker
+sudo systemctl stop docker
+
+# Check whether Docker is stopped. Should print nothing
+ps aux | grep -i docker | grep -v grep
+
+# Copy 
+sudo rsync -axPS /var/lib/docker/ /home/jupyter/docker
+
+# Reload the daemon
+sudo systemctl daemon-reload
+
+# Restart Docker
+sudo systemctl restart docker
+
+# Make sure Docker is running with the correct new root dir
+docker info | grep "Docker Root Dir"
+```
+
+Once you're confident that everything works, feel free to remove the original Docker directory: `sudo rm -r /var/lib/docker`.
+
+Adapted from [this reference](https://blog.adriel.co.nz/2018/01/25/change-docker-data-directory-in-debian-jessie/)
 ## Track history and prevent accidents with Git
 
 Git is a version control tool. It helps you track changes to your code, collaborate with teammates, and roll back if something breaks. Think of it as a time machine for your code. With Git, you can commit, push and pull code to a remote (such as GitHub), branch your repo, and more.
