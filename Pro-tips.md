@@ -118,7 +118,7 @@ docker info | grep "Docker Root Dir"
 
 Once you're confident that everything works, feel free to remove the original Docker directory: `sudo rm -r /var/lib/docker`.
 
-Adapted from [this reference](https://blog.adriel.co.nz/2018/01/25/change-docker-data-directory-in-debian-jessie/)
+Adapted from [this reference](https://blog.adriel.co.nz/2018/01/25/change-docker-data-directory-in-debian-jessie/) and [this StackOverflow post](https://stackoverflow.com/a/34731550).
 ## Track history and prevent accidents with Git
 
 Git is a version control tool. It helps you track changes to your code, collaborate with teammates, and roll back if something breaks. Think of it as a time machine for your code. With Git, you can commit, push and pull code to a remote (such as GitHub), branch your repo, and more.
