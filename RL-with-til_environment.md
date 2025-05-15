@@ -5,8 +5,8 @@ This page introduces the basics of using the `til_environment` package to run yo
 - [Usage](#usage)
 - [Running the environment](#running-the-environment)
 - [Use during training](#use-during-training)
-  - [Writing an environment wrapper](#writing-an-environment-wrapper)
   - [Reward shaping](#reward-shaping)
+  - [Writing an environment wrapper](#writing-an-environment-wrapper)
   - [Observation shaping and persistence](#observation-shaping-and-persistence)
 
 ## Setup
@@ -65,6 +65,30 @@ env.close()
 
 ## Use during training
 
+### Reward shaping
+
+For simple reward shaping, create a new `rewards_dict` to pass in as a parameter to `gridworld.env(rewards_dict=YOUR_REWARDS_DICT)`.
+
+For complex reward shaping, you may have to write a wrapper or write your own class/function to provide additional rewards based on behaviours/actions/state.
+
+There is a `RewardNames` enum that has a list of all the possible `rewards_dict` key names, with the following behaviours:
+
+| `RewardNames` Key  | Corresponding Behaviour                                                |
+| ------------------ | ---------------------------------------------------------------------- |
+| GUARD_WINS         | Shared reward for all Guards if any Guard captures                     |
+| GUARD_CAPTURES     | For all "capturers" since it's possible for multiple Guards to capture |
+| SCOUT_CAPTURED     | For Scout if captured                                                  |
+| SCOUT_RECON        | Scout collects recon                                                   |
+| SCOUT_MISSION      | Scout collects mission                                                 |
+| WALL_COLLISION     | For agent if they collide with wall                                    |
+| AGENT_COLLIDER     | For agent which collides into another                                  |
+| AGENT_COLLIDEE     | For agent which is collided into                                       |
+| STATIONARY_PENALTY | For agent who takes action Action.STAY                                 |
+| GUARD_TRUNCATION   | For Guards if round ends without capture                               |
+| SCOUT_TRUNCATION   | For Scouts if round ends without capture                               |
+| GUARD_STEP         | For Guards when step increments                                        |
+| SCOUT_STEP         | For Scouts when step increments                                        |
+
 ### Writing an environment wrapper
 
 Participants may wish to modify the observations received by their agent, or the function used to calculate its reward during training. This can be achieved by passing the default environment into a custom wrapper.
@@ -102,12 +126,6 @@ class CustomWrapper(BaseWrapper[AgentID, ObsType, ActionType]):
 Wrap the environment using `env = CustomWrapper(env)`. The `gridworld.env()` wrapper has an argument provided to pass in a list of any custom environment wrappers you want: `gridworld.env(env_wrappers=[CustomWrapper])`.
 
 For a collection of other PettingZoo environment wrappers, see [PettingZoo's own Wrappers](https://pettingzoo.farama.org/api/wrappers/pz_wrappers/), as well as those as part of the [SuperSuit](https://github.com/Farama-Foundation/SuperSuit) package.
-
-### Reward shaping
-
-For simple reward shaping, create a new `rewards_dict` to pass in as a parameter to `gridworld.env(rewards_dict=YOUR_REWARDS_DICT)`.
-
-For complex reward shaping, you may have to write a wrapper or write your own class/function to provide additional rewards based on behaviours/actions/state.
 
 ### Observation shaping and persistence
 
