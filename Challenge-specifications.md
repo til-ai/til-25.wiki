@@ -294,7 +294,7 @@ Your route handler function must return a `dict` with this structure:
 }
 ```
 
-where each string in `predictions` is the predicted OCR transcription for the corresponding audio file.
+where each string in `predictions` is the predicted OCR transcription for the corresponding document.
 
 The $k$-th element of `predictions` must be the prediction corresponding to the $k$-th element of `instances` for all $1 \le k \le n$, where n is the number of input instances. The length of `predictions` must equal that of `instances`.
 
